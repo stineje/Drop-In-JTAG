@@ -1,6 +1,7 @@
 cd23ab362b01dc23fc5927c42df597925c42d2188ec0456bedce21530bbe52a6  ./gds/chip_top.gds.gz
 4232c216382bbc605a3d1f62ea83b11fc8b9d25fc3a6e0cd6a9b6db62a1829d5  ./gds/chip_top.gds.gz.sha256
 2a9d56e3483aaeeeb1779fa066388c8a4018defe807915418ad38ab16f340b33  ./gds/chip_top.gds.sha256
+90d9de309486bd9de438e80ae95f4b8e8ffc5dcaebbfc3ab0fc006e5d0ed67b7  ./LICENSE
 56264eb4b18961f28db26099da981021f6486e0e337d3002774ec3afd41f16c1  ./pnr/chip_top_pnr.sdc
 fda2f0986ffaa06cd99d525c48891bb2852ed811b0d68a179fff82672c0ff33b  ./pnr/hold_buffer_limit.tcl
 c2be249146e729a258d028521818e039835508793dddea950ca9bd3d2e5f5a46  ./pnr/pnr_jtag_half_buf60_20261216.log
