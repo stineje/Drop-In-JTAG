@@ -79,6 +79,7 @@ aba3cc8a3e91a8bc2d1a543eb71f19e6c88267ae878fffd197509037b780200e  ./precheck/sta
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ./precheck/standard/exit_code.txt
 e72bdf681fad1438b9b78cfd43f9a28ea4d99b267cd6df227a12b08330b4f157  ./precheck/standard/metrics.csv
 6c3a79b2fcd586e74d2ec512994da1d45bf4b676331a2c46a96dbd2ad8c3fbab  ./precheck/standard/metrics.json
+359adecfba79061a4bc1143d7b9e93964af38d83367d48106f619e2f7b094d68  ./README.md
 b34ca1bd55fc6986091cddbedf1f22ca97a56111ef50f7517bf74bb06a851df2  ./rtl/chip_core.sv
 f2b45d579b4349b69bb2f5818d1c979fbba5e969f8833c4c4f7a8f67c329ea69  ./rtl/chip_top.sdc
 adeb70b23b0b69789b7b6c30916f192dd34ac4ae2cb39b76cdf3a9785112bd94  ./rtl/chip_top.sv
