@@ -1,0 +1,149 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.85in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tgheros,booktabs,tabularx,tikz,fancyhdr}
+\usepackage[hidelinks,pdftitle={Drop-In-JTAG: Accumulator verification guide}]{hyperref}
+\definecolor{ink}{HTML}{17324A}
+\definecolor{sea}{HTML}{006D70}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.22}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\bfseries DROP-IN-JTAG}
+\fancyhead[R]{\small\texttt{simple\_example\_tapeout}}
+\fancyfoot[L]{\small\color{ink}RTL verification \quad / \quad December 2026}
+\fancyfoot[R]{\small\bfseries\thepage}
+\newcommand{\titleline}[1]{{\color{ink}\LARGE\bfseries #1\par}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\raggedright
+\titleline{Verifying the 8-bit JTAG accumulator}
+The regression asks whether a host can stop a running accumulator, read its state through JTAG, advance it by one operation and resume execution. The host drives the external pins. The testbench also observes internal signals to check what actually happened.
+
+\sub{Hardware under test}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick,>=stealth,every node/.style={font=\small}]
+\node[draw=ink,fill=ink!6,minimum width=3cm,minimum height=1.1cm] (a) at (0,0) {JTAG host};
+\node[draw=sea,fill=sea!8,minimum width=3.7cm,minimum height=1.1cm] (b) at (5,0) {TAP and debug FSM};
+\node[draw=ink,fill=ink!6,minimum width=3.2cm,minimum height=1.1cm] (c) at (11,0) {Accumulator};
+\node[draw=sea,fill=sea!8,minimum width=3.7cm,minimum height=.9cm] (d) at (5,-1.65) {29-bit scan chain};
+\draw[->] (a)--node[above]{JTAG}(b);
+\draw[->] (b)--node[above]{\texttt{dbgclk}}(c);
+\draw[->] (c) |- node[pos=.72,below]{Data and flags}(d);
+\draw[->] (d)--(b);
+\draw[->] (b.south west) -| node[pos=.35,below]{TDO}(a.south);
+\end{tikzpicture}
+\end{center}
+The synthesis top is \code{top_accum} in \code{simple_example/top_accum.sv}. Its internal \code{accumulator} supports ADD, SUB, AND and OR. This wrapper ties the opcode to ADD and the operand to six. The scan outputs do not drive the ALU inputs.
+\sub{Top-level interface}
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule Signal & Direction & Function \\ \midrule
+\code{tck} & In & Test clock for the JTAG test access port (TAP).\\
+\code{tdi} & In & Serial instruction and data input.\\
+\code{tms} & In & Selects the next TAP state on rising TCK.\\
+\code{trst} & In & Active-low TAP reset. Also resets debug control through a synchronizer.\\
+\code{tdo} & Out & Serial readback. Driven low outside enabled shift states.\\
+\code{sysclk} & In & System clock for debug control and status.\\
+\code{sys_reset} & In & Active-high reset for the accumulator and status.\\
+\code{success} & Out & Stays high once a system edge observes \code{0x2A}, until reset.\\
+\code{fail} & Out & Would latch on \code{0xFF}, unreachable with the fixed addend.\\
+\bottomrule
+\end{tabularx}
+
+These nine one-bit signals exclude power, ground and any pad-frame connections. Keep the system clock running while asserting TRST for several system cycles so the debug synchronizer can sample it.
+\newpage
+\titleline{JTAG transactions and scan readback}
+\sub{How the host shifts a word}
+The \code{transfer} task starts in Run-Test/Idle. It enters Select-DR, visits Select-IR for instruction scans, then goes through Capture and Shift. It samples TDO before each rising shift edge, sends the least significant bit first and raises TMS on the last bit. Exit1 and Update return the TAP to Idle. Each instruction scan checks that the captured low bits are \code{01}.
+
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule IR & Instruction & What the regression checks \\ \midrule
+\code{0001} & IDCODE & Reads \code{0x1002AC05} after TRST and after explicit selection.\\
+\code{0010} & SAMPLE/PRELOAD & Compares a halted snapshot with all 29 expected bits.\\
+\code{0011} & EXTEST & Defined in RTL. No dedicated test.\\
+\code{0100} & INTEST & Defined in RTL. No dedicated test.\\
+\code{0101} & CLAMP & Defined in RTL. No dedicated test.\\
+\code{0110} & HALT & Checks for a stable accumulator and no debug edges.\\
+\code{0111} & STEP & Requires one debug edge and one addition.\\
+\code{1000} & RESUME & Checks four running cycles for a net increment of 24.\\
+\code{1001} & RESET & Checks debug reset, zero accumulator and clear status.\\
+\code{1111} & BYPASS & Shifts in \code{0xA5C3} and expects \code{0x4B86} after a one-bit delay with an initial zero.\\
+\bottomrule
+\end{tabularx}
+\sub{Boundary scan register layout}
+\begin{center}
+\begin{tikzpicture}[x=.515cm,y=1cm]
+\foreach \a/\b/\name/\bits/\shade in {0/2/Op/28:27/ink,2/10/Operand/26:19/sea,10/18/Accumulator/18:11/ink,18/26/Result/10:3/sea,26/29/Flags/2:0/ink}{
+\fill[\shade] (\a,0) rectangle (\b,0.8);
+\node[white,font=\small\bfseries] at ({(\a+\b)/2},.4) {\name};
+\node[font=\scriptsize\ttfamily] at ({(\a+\b)/2},-.24) {\bits};}
+\draw[->,thick] (0,-.67)--node[midway,fill=white,font=\small]{TDI to TDO, flags exit first}(29,-.67);
+\end{tikzpicture}
+\end{center}
+For held value $A$, form the nine-bit sum $S=A+6$. The result is $S\bmod256$. Bit 0 indicates a zero result, bit 1 is the carry out, and bit 2 indicates signed overflow. With a positive addend, overflow occurs when a nonnegative input produces a negative signed result.
+
+\textbf{Worked example.} If $A=\code{0x2A}$, the result is \code{0x30} and all flags are zero. Concatenating the fields gives \code{0x00315180}. HALT takes several clocks to reach the core, so the test uses the observed frozen value instead of assuming it stopped at \code{0x2A}.
+\newpage
+\titleline{What the 280 checks establish}
+\sub{Startup and arithmetic}
+The main bench uses a 4 ns system period and a 21 ns TCK period during transfers. Each tick consists of 10 ns low, 10 ns high and 1 ns settling time. With system reset asserted, the bench holds TRST low for five ticks, releases it and enters Idle. It releases system reset 0.2 ns after a falling system edge.
+
+Starting at zero, the accumulator after $n$ enabled rising edges is
+$A_n=(6n)\bmod256$. Its period is 128 cycles because $\gcd(6,256)=2$.
+The status logic sees the previous accumulator value on each rising system edge.
+
+\begin{tabularx}{\linewidth}{@{}lllY@{}}
+\toprule Cycle & Accumulator & Success & Interpretation during free running \\ \midrule
+0 & \code{0x00} & 0 & Reset clears the state.\\
+1 & \code{0x06} & 0 & First addition.\\
+7 & \code{0x2A} & 0 & The accumulator reaches 42.\\
+8 & \code{0x30} & 1 & Status samples the previous 42.\\
+42 & \code{0xFC} & 1 & Last value before the first wrap.\\
+43 & \code{0x02} & 1 & The carry leaves the eight-bit register.\\
+128 & \code{0x00} & 1 & Sequence repeats. Status stays asserted.\\
+130 & \code{0x0C} & 1 & End of the arithmetic loop.\\
+\bottomrule
+\end{tabularx}
+\sub{Check accounting}
+\begin{tabularx}{\linewidth}{@{}rY@{}}
+\toprule Count & Calls to the self-checking task \code{verify} \\ \midrule
+2 & Reset state and seven-cycle cold start.\\
+9 & Instruction capture on BYPASS, IDCODE, HALT, RESUME, HALT, SAMPLE/PRELOAD, STEP, RESUME and RESET.\\
+3 & Two 32-bit IDCODE reads and one 16-bit BYPASS transaction.\\
+260 & One accumulator comparison and one combined status comparison per cycle for 130 cycles after a fresh reset.\\
+3 & HALT stability, full scan comparison and continued halt during scan.\\
+3 & STEP edge count and value, RESUME increment and debug RESET.\\
+\midrule
+\textbf{280} & \textbf{Total per completed run.} These checks do not measure code coverage.\\
+\bottomrule
+\end{tabularx}
+\sub{Debug sequence}
+After HALT the bench waits five falling system edges, records the accumulator and debug edge count, then checks stability over twelve more. It scans the frozen state and counts edges through STEP plus ten settling cycles. RESUME and RESET each have a four-cycle observation window. The test requires clear status and an asserted internal debug reset at the end.
+\newpage
+\titleline{Reproducing the results}
+Run these commands from \code{simple_example_tapeout/}. The shared regression is \code{questa/tb_accum_jtag.sv}. The wrapper \code{verilator/tb_verilator.sv} adds optional VCD tracing. The synthesis manifest \code{rtl.f} excludes the testbenches.
+\sub{Commands and outputs}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule Command & Purpose \\ \midrule
+\code{make check} & Verify the packaged files against \code{SHA256SUMS}.\\
+\code{make verilator} & Build and run with Verilator 5, C++20, Python 3 and Make.\\
+\code{make verilator ARGS=+waves} & Write \code{build/accum.vcd}. Inspect TCK, TMS, TDI, TDO, \code{dbgclk} and \code{acc_internal}.\\
+\code{make seeds} & Run seeds 1 through 100 with randomized initialization. See \code{build/seed-1.log} and subsequent logs.\\
+\code{make regression} & Run the full Questa batch test. Use \code{vsim -do questa/run.do} for interactive waves.\\
+\code{make sim} & Run the shorter Questa scan demonstration in \code{tb_batch.sv}.\\
+\code{make synth} & Generate \code{build/top_accum.v} and \code{build/synth.log} with Yosys.\\
+\code{make docs} & Rebuild this PDF with pdfLaTeX and TeX Live.\\
+\bottomrule
+\end{tabularx}
+
+A passing run prints \code{REGRESSION PASSED: 280 checks}. For failures, start with the earliest timestamped FAIL line. The standalone timeout is 50 microseconds. The Questa script runs for 10 microseconds and checks completion and error count in batch mode.
+\sub{Recorded results and design changes}
+Verilator 5.054 passed 280 checks and all 100 randomized starts on the corrected RTL. The original STEP level produced four edges in one test. The corrected debug controller detects its rising edge. A separate startup failure led to sampling TRST directly through the debug reset synchronizer. The seed sweep varies initialization with fixed clock settings.
+
+Yosys 0.72 reported 518 generic cells including 142 flip-flops with hierarchy retained. A separate run using \code{synth -flatten -top top_accum} yielded 304 logic cells including 108 flip-flops, excluding 45 scope records. Both netlists passed structural readback. The flattened design ties \code{fail} low. These counts do not predict silicon area or maximum frequency.
+\sub{Remaining verification}
+Run four-state Questa simulation and check netlist equivalence. Exercise preload writes, untested opcodes, TAP paths and clock ratios. Review reset release, gated clocks and domain crossings. Repeat with only external pins before silicon bring-up. The example SDC is provisional. Technology mapping, timing and physical signoff remain open.
+\end{document}
