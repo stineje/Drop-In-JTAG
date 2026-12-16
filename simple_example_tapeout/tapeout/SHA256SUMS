@@ -67,6 +67,7 @@ d264e8a72de114ef04df20870b9c1ce7d2f9896b9f3d72304e41438763a27404  ./precheck/pre
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ./precheck/precheck183_exit_code.txt
 e2297200aafd72491c6765ef4cb5fc9cd3e6d5c0b174e7e61b7e65630765d41d  ./precheck/precheck183.log
 b894899a9e51d6dd6953bfe1f74788de77d20d60bbaf8385d8e7c93a0c9eaa0a  ./precheck/raw.sha256
+7c91b2e92e6d776b6461bc2e3f58db0bfb758f39c4ec2a23f3c9b5dd54c8116e  ./precheck/render/chip_top.png
 985cc131e7b4867a77403682d07e0a7345570015cfe8f148b96a80c5d63912f4  ./precheck/standard/06-klayout-density/reports/density.klayout.json
 a02ac5e98a4502c9d56a74d2f082210592e0989e3fc80bd67ffa9d9328ff05f3  ./precheck/standard/06-klayout-density/reports/density.klayout.lyrdb
 784b02f493ff49c29d4720a99caeb6b71dda79e9e32601d91caaa8efb0039f5c  ./precheck/standard/08-klayout-zeroareapolygons/reports/density.klayout.json
