@@ -1,0 +1,36 @@
+ 
+****************************************
+Report : area
+Design : chip_top
+Version: W-2024.09-SP4-1
+Date   : Wed Dec 16 11:30:30 2026
+****************************************
+
+Library(s) Used:
+
+    gf180mcu_osu_sc_gp12t3v3_TT_25C.ccs (File: db/gf180mcu_osu_sc_gp12t3v3_TT_25C.ccs.db)
+    gf180mcu_ws_ip__logo (File: db/gf180mcu_ws_ip__logo.db)
+    gf180mcu_ws_ip__marker (File: db/gf180mcu_ws_ip__marker.db)
+    gf180mcu_ws_ip__project_id (File: db/gf180mcu_ws_ip__project_id.db)
+    gf180mcu_ws_ip__shuttle_id (File: db/gf180mcu_ws_ip__shuttle_id.db)
+    gf180mcu_ws_ip__qrcode_id (File: db/gf180mcu_ws_ip__qrcode_id.db)
+    gf180mcu_fd_io__tt_025C_3v30 (File: db/gf180mcu_fd_io__tt_025C_3v30.db)
+
+Number of ports:                           56
+Number of nets:                           382
+Number of cells:                          378
+Number of combinational cells:            194
+Number of sequential cells:               107
+Number of macros/black boxes:              77
+Number of buf/inv:                         15
+Number of references:                      27
+
+Combinational area:               6083.279898
+Buf/Inv area:                      302.399998
+Noncombinational area:           13955.760262
+Macro/Black Box area:          1890000.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:               1910039.040159
+Total area:                 undefined
+1

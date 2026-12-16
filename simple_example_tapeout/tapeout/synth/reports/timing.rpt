@@ -1,0 +1,1102 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 15
+Design : chip_top
+Version: W-2024.09-SP4-1
+Date   : Wed Dec 16 11:30:30 2026
+****************************************
+
+Operating Conditions: PVT_3P3V_25C   Library: gf180mcu_osu_sc_gp12t3v3_TT_25C.ccs
+Wire Load Model Mode: top
+
+  Startpoint: i_chip_core_i_top_accum_jtag_clk_en_reg
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_jtag_clk_gate_reg
+            (falling edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_jtag_clk_en_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_jtag_clk_en_reg/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.41       0.41 f
+  i_chip_core_i_top_accum_jtag_clk_gate_reg/D (gf180mcu_osu_sc_gp12t3v3__dffn_1)
+                                                          0.00       0.41 f
+  data arrival time                                                  0.41
+
+  clock sysclk (fall edge)                               20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  clock uncertainty                                      -0.20      19.80
+  i_chip_core_i_top_accum_jtag_clk_gate_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dffn_1)
+                                                          0.00      19.80 f
+  library setup time                                     -0.44      19.36
+  data required time                                                19.36
+  --------------------------------------------------------------------------
+  data required time                                                19.36
+  data arrival time                                                 -0.41
+  --------------------------------------------------------------------------
+  slack (MET)                                                       18.95
+
+
+  Startpoint: i_chip_core_i_top_accum_success_reg
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: bidir_PAD[1]
+            (output port clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_success_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_success_reg/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.53       0.53 f
+  bidir_1__pad/PAD (gf180mcu_fd_io__bi_24t)               3.06       3.59 f
+  bidir_PAD[1] (inout)                                    0.00       3.59 f
+  data arrival time                                                  3.59
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  output external delay                                  -8.00      31.80
+  data required time                                                31.80
+  --------------------------------------------------------------------------
+  data required time                                                31.80
+  data arrival time                                                 -3.59
+  --------------------------------------------------------------------------
+  slack (MET)                                                       28.21
+
+
+  Startpoint: i_chip_core_i_top_accum_jtag_fsm_State_reg_3_
+              (rising edge-triggered flip-flop clocked by tck)
+  Endpoint: i_chip_core_i_top_accum_jtag_dbgstep_mid_reg
+            (rising edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock tck (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_jtag_fsm_State_reg_3_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_jtag_fsm_State_reg_3_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.58       0.58 r
+  U252/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.33       0.90 f
+  U253/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               1.06       1.96 r
+  U255/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)             0.04       2.00 f
+  U256/Y (gf180mcu_osu_sc_gp12t3v3__or2_1)                0.17       2.17 f
+  U257/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.08       2.25 r
+  i_chip_core_i_top_accum_jtag_dbgstep_mid_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00       2.25 r
+  data arrival time                                                  2.25
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  i_chip_core_i_top_accum_jtag_dbgstep_mid_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00      39.80 r
+  library setup time                                     -0.36      39.44
+  data required time                                                39.44
+  --------------------------------------------------------------------------
+  data required time                                                39.44
+  data arrival time                                                 -2.25
+  --------------------------------------------------------------------------
+  slack (MET)                                                       37.19
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_dut_acc_reg_7_
+            (rising edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.61       0.61 r
+  U227/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.11       0.72 f
+  U228/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.22       0.94 r
+  U229/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.10       1.04 f
+  U230/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.21       1.25 r
+  U357/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.16       1.41 f
+  U358/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.21       1.62 f
+  i_chip_core_i_top_accum_dut_acc_reg_7_/D (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       1.62 f
+  data arrival time                                                  1.62
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  i_chip_core_i_top_accum_dut_acc_reg_7_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00      39.80 r
+  library setup time                                     -0.20      39.60
+  data required time                                                39.60
+  --------------------------------------------------------------------------
+  data required time                                                39.60
+  data arrival time                                                 -1.62
+  --------------------------------------------------------------------------
+  slack (MET)                                                       37.98
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_dut_acc_reg_6_
+            (rising edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.61       0.61 r
+  U227/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.11       0.72 f
+  U228/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.22       0.94 r
+  U229/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.10       1.04 f
+  U230/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.21       1.25 r
+  U231/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.11       1.36 r
+  U232/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)             0.22       1.58 f
+  i_chip_core_i_top_accum_dut_acc_reg_6_/D (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       1.58 f
+  data arrival time                                                  1.58
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  i_chip_core_i_top_accum_dut_acc_reg_6_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00      39.80 r
+  library setup time                                     -0.19      39.61
+  data required time                                                39.61
+  --------------------------------------------------------------------------
+  data required time                                                39.61
+  data arrival time                                                 -1.58
+  --------------------------------------------------------------------------
+  slack (MET)                                                       38.03
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_dut_acc_reg_5_
+            (rising edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.63       0.63 f
+  U227/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.18       0.81 r
+  U228/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.13       0.94 f
+  U229/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.10       1.04 r
+  U230/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.11       1.14 f
+  U354/Y (gf180mcu_osu_sc_gp12t3v3__aoi21_1)              0.37       1.52 r
+  i_chip_core_i_top_accum_dut_acc_reg_5_/D (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       1.52 r
+  data arrival time                                                  1.52
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  i_chip_core_i_top_accum_dut_acc_reg_5_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00      39.80 r
+  library setup time                                     -0.19      39.61
+  data required time                                                39.61
+  --------------------------------------------------------------------------
+  data required time                                                39.61
+  data arrival time                                                 -1.52
+  --------------------------------------------------------------------------
+  slack (MET)                                                       38.09
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_dut_acc_reg_3_
+            (rising edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.63       0.63 f
+  U227/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.18       0.81 r
+  U228/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.13       0.94 f
+  U260/Y (gf180mcu_osu_sc_gp12t3v3__aoi21_1)              0.34       1.28 r
+  i_chip_core_i_top_accum_dut_acc_reg_3_/D (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       1.28 r
+  data arrival time                                                  1.28
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  i_chip_core_i_top_accum_dut_acc_reg_3_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00      39.80 r
+  library setup time                                     -0.19      39.61
+  data required time                                                39.61
+  --------------------------------------------------------------------------
+  data required time                                                39.61
+  data arrival time                                                 -1.28
+  --------------------------------------------------------------------------
+  slack (MET)                                                       38.33
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_dut_acc_reg_4_
+            (rising edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.63       0.63 f
+  U227/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.18       0.81 r
+  U228/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.13       0.94 f
+  U243/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.18       1.12 f
+  i_chip_core_i_top_accum_dut_acc_reg_4_/D (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       1.12 f
+  data arrival time                                                  1.12
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  i_chip_core_i_top_accum_dut_acc_reg_4_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00      39.80 r
+  library setup time                                     -0.20      39.60
+  data required time                                                39.60
+  --------------------------------------------------------------------------
+  data required time                                                39.60
+  data arrival time                                                 -1.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       38.48
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_4_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_success_reg
+            (rising edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_dut_acc_reg_4_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_4_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.63       0.63 f
+  U408/Y (gf180mcu_osu_sc_gp12t3v3__or2_1)                0.21       0.84 f
+  U409/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.08       0.91 r
+  U410/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.07       0.98 f
+  U411/Y (gf180mcu_osu_sc_gp12t3v3__oai31_1)              0.14       1.13 r
+  i_chip_core_i_top_accum_success_reg/D (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       1.13 r
+  data arrival time                                                  1.13
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  i_chip_core_i_top_accum_success_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00      39.80 r
+  library setup time                                     -0.18      39.62
+  data required time                                                39.62
+  --------------------------------------------------------------------------
+  data required time                                                39.62
+  data arrival time                                                 -1.13
+  --------------------------------------------------------------------------
+  slack (MET)                                                       38.50
+
+
+  Startpoint: i_chip_core_i_top_accum_jtag_dbgstep_q_reg
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_jtag_debug_state_reg_0_
+            (rising edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_jtag_dbgstep_q_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_jtag_dbgstep_q_reg/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.57       0.57 f
+  U398/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.10       0.66 r
+  U399/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.07       0.73 f
+  U402/Y (gf180mcu_osu_sc_gp12t3v3__or2_1)                0.14       0.87 f
+  U404/Y (gf180mcu_osu_sc_gp12t3v3__oai31_1)              0.17       1.04 r
+  i_chip_core_i_top_accum_jtag_debug_state_reg_0_/D (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       1.04 r
+  data arrival time                                                  1.04
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  i_chip_core_i_top_accum_jtag_debug_state_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00      39.80 r
+  library setup time                                     -0.18      39.62
+  data required time                                                39.62
+  --------------------------------------------------------------------------
+  data required time                                                39.62
+  data arrival time                                                 -1.04
+  --------------------------------------------------------------------------
+  slack (MET)                                                       38.58
+
+
+  Startpoint: i_chip_core_i_top_accum_jtag_dbgstep_q_reg
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_jtag_clk_en_reg
+            (rising edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_jtag_dbgstep_q_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_jtag_dbgstep_q_reg/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.57       0.57 f
+  U398/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.10       0.66 r
+  U399/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.07       0.73 f
+  U400/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)             0.05       0.78 r
+  U401/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.06       0.84 f
+  U407/Y (gf180mcu_osu_sc_gp12t3v3__oai21_1)              0.12       0.96 r
+  i_chip_core_i_top_accum_jtag_clk_en_reg/D (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00       0.96 r
+  data arrival time                                                  0.96
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  i_chip_core_i_top_accum_jtag_clk_en_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00      39.80 r
+  library setup time                                     -0.17      39.63
+  data required time                                                39.63
+  --------------------------------------------------------------------------
+  data required time                                                39.63
+  data arrival time                                                 -0.96
+  --------------------------------------------------------------------------
+  slack (MET)                                                       38.67
+
+
+  Startpoint: i_chip_core_i_top_accum_jtag_dbgresume_mid_reg
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_jtag_dbgresume_q_reg
+            (rising edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_jtag_dbgresume_mid_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_jtag_dbgresume_mid_reg/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.54       0.54 f
+  i_chip_core_i_top_accum_jtag_dbgresume_q_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00       0.54 f
+  data arrival time                                                  0.54
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  i_chip_core_i_top_accum_jtag_dbgresume_q_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00      39.80 r
+  library setup time                                     -0.53      39.27
+  data required time                                                39.27
+  --------------------------------------------------------------------------
+  data required time                                                39.27
+  data arrival time                                                 -0.54
+  --------------------------------------------------------------------------
+  slack (MET)                                                       38.73
+
+
+  Startpoint: i_chip_core_i_top_accum_jtag_dbgstep_mid_reg
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_jtag_dbgstep_q_reg
+            (rising edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_jtag_dbgstep_mid_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_jtag_dbgstep_mid_reg/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.54       0.54 f
+  i_chip_core_i_top_accum_jtag_dbgstep_q_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00       0.54 f
+  data arrival time                                                  0.54
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  i_chip_core_i_top_accum_jtag_dbgstep_q_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00      39.80 r
+  library setup time                                     -0.53      39.27
+  data required time                                                39.27
+  --------------------------------------------------------------------------
+  data required time                                                39.27
+  data arrival time                                                 -0.54
+  --------------------------------------------------------------------------
+  slack (MET)                                                       38.73
+
+
+  Startpoint: i_chip_core_i_top_accum_jtag_dbghalt_mid_reg
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_jtag_dbghalt_q_reg
+            (rising edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_jtag_dbghalt_mid_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_jtag_dbghalt_mid_reg/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.54       0.54 f
+  i_chip_core_i_top_accum_jtag_dbghalt_q_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00       0.54 f
+  data arrival time                                                  0.54
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  i_chip_core_i_top_accum_jtag_dbghalt_q_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00      39.80 r
+  library setup time                                     -0.53      39.27
+  data required time                                                39.27
+  --------------------------------------------------------------------------
+  data required time                                                39.27
+  data arrival time                                                 -0.54
+  --------------------------------------------------------------------------
+  slack (MET)                                                       38.73
+
+
+  Startpoint: i_chip_core_i_top_accum_jtag_dbgrst_mid_reg
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_jtag_dbgrst_q_reg
+            (rising edge-triggered flip-flop clocked by sysclk)
+  Path Group: sysclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_chip_core_i_top_accum_jtag_dbgrst_mid_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00       0.00 r
+  i_chip_core_i_top_accum_jtag_dbgrst_mid_reg/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.54       0.54 f
+  i_chip_core_i_top_accum_jtag_dbgrst_q_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00       0.54 f
+  data arrival time                                                  0.54
+
+  clock sysclk (rise edge)                               40.00      40.00
+  clock network delay (ideal)                             0.00      40.00
+  clock uncertainty                                      -0.20      39.80
+  i_chip_core_i_top_accum_jtag_dbgrst_q_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00      39.80 r
+  library setup time                                     -0.53      39.27
+  data required time                                                39.27
+  --------------------------------------------------------------------------
+  data required time                                                39.27
+  data arrival time                                                 -0.54
+  --------------------------------------------------------------------------
+  slack (MET)                                                       38.73
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_flags_bsr_genblk1_0__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.61     960.61 r
+  U227/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.11     960.72 f
+  U228/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.22     960.94 r
+  U229/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.10     961.04 f
+  U230/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.21     961.25 r
+  U357/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.16     961.41 f
+  U358/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.21     961.62 f
+  U366/Y (gf180mcu_osu_sc_gp12t3v3__oai31_1)              0.24     961.85 r
+  i_chip_core_i_top_accum_flags_bsr_genblk1_0__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     961.85 r
+  data arrival time                                                961.85
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_flags_bsr_genblk1_0__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.41     998.59
+  data required time                                               998.59
+  --------------------------------------------------------------------------
+  data required time                                               998.59
+  data arrival time                                               -961.85
+  --------------------------------------------------------------------------
+  slack (MET)                                                       36.74
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_result_bsr_genblk1_7__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.61     960.61 r
+  U227/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.11     960.72 f
+  U228/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.22     960.94 r
+  U229/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.10     961.04 f
+  U230/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.21     961.25 r
+  U357/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.16     961.41 f
+  U358/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.21     961.62 f
+  U359/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     961.64 f
+  i_chip_core_i_top_accum_result_bsr_genblk1_7__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     961.64 f
+  data arrival time                                                961.64
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_result_bsr_genblk1_7__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.61     998.39
+  data required time                                               998.39
+  --------------------------------------------------------------------------
+  data required time                                               998.39
+  data arrival time                                               -961.64
+  --------------------------------------------------------------------------
+  slack (MET)                                                       36.75
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_flags_bsr_genblk1_2__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.61     960.61 r
+  U227/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.11     960.72 f
+  U228/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.22     960.94 r
+  U229/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.10     961.04 f
+  U230/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.21     961.25 r
+  U357/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.16     961.41 f
+  U369/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.32     961.73 r
+  U370/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     961.76 r
+  i_chip_core_i_top_accum_flags_bsr_genblk1_2__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     961.76 r
+  data arrival time                                                961.76
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_flags_bsr_genblk1_2__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.47     998.53
+  data required time                                               998.53
+  --------------------------------------------------------------------------
+  data required time                                               998.53
+  data arrival time                                               -961.76
+  --------------------------------------------------------------------------
+  slack (MET)                                                       36.78
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_flags_bsr_genblk1_1__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.61     960.61 r
+  U227/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.11     960.72 f
+  U228/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.22     960.94 r
+  U229/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.10     961.04 f
+  U230/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.21     961.25 r
+  U357/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.16     961.41 f
+  U367/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.32     961.73 r
+  U368/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     961.76 r
+  i_chip_core_i_top_accum_flags_bsr_genblk1_1__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     961.76 r
+  data arrival time                                                961.76
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_flags_bsr_genblk1_1__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.46     998.54
+  data required time                                               998.54
+  --------------------------------------------------------------------------
+  data required time                                               998.54
+  data arrival time                                               -961.76
+  --------------------------------------------------------------------------
+  slack (MET)                                                       36.78
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_result_bsr_genblk1_6__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.61     960.61 r
+  U227/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.11     960.72 f
+  U228/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.22     960.94 r
+  U229/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.10     961.04 f
+  U230/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.21     961.25 r
+  U231/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.11     961.36 r
+  U232/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)             0.22     961.58 f
+  U356/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     961.60 f
+  i_chip_core_i_top_accum_result_bsr_genblk1_6__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     961.60 f
+  data arrival time                                                961.60
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_result_bsr_genblk1_6__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.55     998.45
+  data required time                                               998.45
+  --------------------------------------------------------------------------
+  data required time                                               998.45
+  data arrival time                                               -961.60
+  --------------------------------------------------------------------------
+  slack (MET)                                                       36.85
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_result_bsr_genblk1_5__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.61     960.61 r
+  U227/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.11     960.72 f
+  U228/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.22     960.94 r
+  U229/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)              0.10     961.04 f
+  U230/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.21     961.25 r
+  U354/Y (gf180mcu_osu_sc_gp12t3v3__aoi21_1)              0.21     961.46 f
+  U355/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     961.49 f
+  i_chip_core_i_top_accum_result_bsr_genblk1_5__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     961.49 f
+  data arrival time                                                961.49
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_result_bsr_genblk1_5__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.61     998.39
+  data required time                                               998.39
+  --------------------------------------------------------------------------
+  data required time                                               998.39
+  data arrival time                                               -961.49
+  --------------------------------------------------------------------------
+  slack (MET)                                                       36.90
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_result_bsr_genblk1_3__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.63     960.63 f
+  U227/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.18     960.81 r
+  U228/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.13     960.94 f
+  U260/Y (gf180mcu_osu_sc_gp12t3v3__aoi21_1)              0.34     961.28 r
+  U352/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     961.31 r
+  i_chip_core_i_top_accum_result_bsr_genblk1_3__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     961.31 r
+  data arrival time                                                961.31
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_result_bsr_genblk1_3__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.48     998.52
+  data required time                                               998.52
+  --------------------------------------------------------------------------
+  data required time                                               998.52
+  data arrival time                                               -961.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                       37.21
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_result_bsr_genblk1_4__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.63     960.63 f
+  U227/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.18     960.81 r
+  U228/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)               0.13     960.94 f
+  U243/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.18     961.12 f
+  U353/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     961.15 f
+  i_chip_core_i_top_accum_result_bsr_genblk1_4__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     961.15 f
+  data arrival time                                                961.15
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_result_bsr_genblk1_4__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.61     998.39
+  data required time                                               998.39
+  --------------------------------------------------------------------------
+  data required time                                               998.39
+  data arrival time                                               -961.15
+  --------------------------------------------------------------------------
+  slack (MET)                                                       37.25
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_2_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_result_bsr_genblk1_2__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_2_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_2_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.57     960.57 f
+  U350/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.21     960.78 f
+  U351/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     960.81 f
+  i_chip_core_i_top_accum_result_bsr_genblk1_2__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     960.81 f
+  data arrival time                                                960.81
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_result_bsr_genblk1_2__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.60     998.40
+  data required time                                               998.40
+  --------------------------------------------------------------------------
+  data required time                                               998.40
+  data arrival time                                               -960.81
+  --------------------------------------------------------------------------
+  slack (MET)                                                       37.59
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_7_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_acc_bsr_genblk1_7__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_7_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_7_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.63     960.63 f
+  U348/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     960.66 f
+  i_chip_core_i_top_accum_acc_bsr_genblk1_7__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     960.66 f
+  data arrival time                                                960.66
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_acc_bsr_genblk1_7__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.60     998.40
+  data required time                                               998.40
+  --------------------------------------------------------------------------
+  data required time                                               998.40
+  data arrival time                                               -960.66
+  --------------------------------------------------------------------------
+  slack (MET)                                                       37.74
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_4_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_acc_bsr_genblk1_4__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_4_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_4_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.63     960.63 f
+  U345/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     960.66 f
+  i_chip_core_i_top_accum_acc_bsr_genblk1_4__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     960.66 f
+  data arrival time                                                960.66
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_acc_bsr_genblk1_4__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.60     998.40
+  data required time                                               998.40
+  --------------------------------------------------------------------------
+  data required time                                               998.40
+  data arrival time                                               -960.66
+  --------------------------------------------------------------------------
+  slack (MET)                                                       37.74
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_acc_bsr_genblk1_1__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.63     960.63 f
+  U342/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     960.66 f
+  i_chip_core_i_top_accum_acc_bsr_genblk1_1__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     960.66 f
+  data arrival time                                                960.66
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_acc_bsr_genblk1_1__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.60     998.40
+  data required time                                               998.40
+  --------------------------------------------------------------------------
+  data required time                                               998.40
+  data arrival time                                               -960.66
+  --------------------------------------------------------------------------
+  slack (MET)                                                       37.74
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_6_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_acc_bsr_genblk1_6__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_6_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_6_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.63     960.63 f
+  U347/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     960.66 f
+  i_chip_core_i_top_accum_acc_bsr_genblk1_6__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     960.66 f
+  data arrival time                                                960.66
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_acc_bsr_genblk1_6__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.60     998.40
+  data required time                                               998.40
+  --------------------------------------------------------------------------
+  data required time                                               998.40
+  data arrival time                                               -960.66
+  --------------------------------------------------------------------------
+  slack (MET)                                                       37.74
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_1_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_result_bsr_genblk1_1__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_1_/QN (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.56     960.56 f
+  U349/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     960.59 f
+  i_chip_core_i_top_accum_result_bsr_genblk1_1__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     960.59 f
+  data arrival time                                                960.59
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_result_bsr_genblk1_1__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.60     998.40
+  data required time                                               998.40
+  --------------------------------------------------------------------------
+  data required time                                               998.40
+  data arrival time                                               -960.59
+  --------------------------------------------------------------------------
+  slack (MET)                                                       37.81
+
+
+  Startpoint: i_chip_core_i_top_accum_dut_acc_reg_2_
+              (rising edge-triggered flip-flop clocked by sysclk)
+  Endpoint: i_chip_core_i_top_accum_acc_bsr_genblk1_2__bsr_cell_sequential_out_reg
+            (rising edge-triggered flip-flop clocked by tck)
+  Path Group: tck
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sysclk (rise edge)                              960.00     960.00
+  clock network delay (ideal)                             0.00     960.00
+  i_chip_core_i_top_accum_dut_acc_reg_2_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.00     960.00 r
+  i_chip_core_i_top_accum_dut_acc_reg_2_/Q (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                                          0.57     960.57 f
+  U343/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)               0.03     960.60 f
+  i_chip_core_i_top_accum_acc_bsr_genblk1_2__bsr_cell_sequential_out_reg/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     960.60 f
+  data arrival time                                                960.60
+
+  clock tck (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -1.00     999.00
+  i_chip_core_i_top_accum_acc_bsr_genblk1_2__bsr_cell_sequential_out_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                                          0.00     999.00 r
+  library setup time                                     -0.56     998.44
+  data required time                                               998.44
+  --------------------------------------------------------------------------
+  data required time                                               998.44
+  data arrival time                                               -960.60
+  --------------------------------------------------------------------------
+  slack (MET)                                                       37.84
+
+
+1

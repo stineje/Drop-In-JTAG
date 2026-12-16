@@ -1,0 +1,16 @@
+Logic depth: 12
+
+Critical path drivers:
+  i_chip_core_i_top_accum_jtag_clk_gate_reg/QN
+  clkbuf_1_0__f_clk_PAD2CORE_regs/Y
+  clkbuf_0_clk_PAD2CORE_regs/Y
+  clkbuf_regs_0_sysclk/Y
+  wire367/Y
+  wire368/Y
+  wire369/Y
+  wire370/Y
+  wire371/Y
+  wire372/Y
+  wire373/Y
+  wire374/Y
+  clk_pad/Y

@@ -1,0 +1,97 @@
+ 
+****************************************
+Report : qor
+Design : chip_top
+Version: W-2024.09-SP4-1
+Date   : Wed Dec 16 11:30:30 2026
+****************************************
+
+
+  Timing Path Group 'sysclk'
+  -----------------------------------
+  Levels of Logic:               0.00
+  Critical Path Length:          0.41
+  Critical Path Slack:          18.95
+  Critical Path Clk Period:     40.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+  Timing Path Group 'tck'
+  -----------------------------------
+  Levels of Logic:               7.00
+  Critical Path Length:          1.85
+  Critical Path Slack:          36.74
+  Critical Path Clk Period:   1000.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:         -0.70
+  Total Hold Violation:        -41.64
+  No. of Hold Violations:       69.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          0
+  Hierarchical Port Count:          0
+  Leaf Cell Count:                378
+  Buf/Inv Cell Count:              15
+  Buf Cell Count:                   0
+  Inv Cell Count:                  15
+  CT Buf/Inv Cell Count:            1
+  Combinational Cell Count:       271
+  Sequential Cell Count:          107
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:     6083.279898
+  Noncombinational Area: 13955.760262
+  Buf/Inv Area:            302.399998
+  Total Buffer Area:             0.00
+  Total Inverter Area:         302.40
+  Macro/Black Box Area:
+                       1890000.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:           1910039.040159
+  Design Area:         1910039.040159
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:           382
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: hostname
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    0.05
+  Logic Optimization:                  0.06
+  Mapping Optimization:                0.15
+  -----------------------------------------
+  Overall Compile Time:                0.94
+  Overall Compile Wall Clock Time:     1.27
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.70  TNS: 41.64  Number of Violating Paths: 69
+
+  --------------------------------------------------------------------
+
+
+1

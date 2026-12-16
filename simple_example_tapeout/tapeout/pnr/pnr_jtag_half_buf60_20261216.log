@@ -1,0 +1,442 @@
+| INFO     | Found padring-work [library,gf180mcu_ws_ip__qrcode_id] data at /path/to/workspace/sc-dc-padring-osu1/work
+CTS HOLD REPAIR HOOK: CONFIGURED
+| INFO     | Checking manifest before running.
+| WARNING  | Environment variable $DISPLAY or $WAYLAND_DISPLAY not set
+| WARNING  | Setting [option,nodisplay] to True
+| INFO     | Setting up node synthesis/0 with builtin/importfiles
+| INFO     | Setting up node floorplan.init/0 with openroad/init_floorplan
+| INFO     | Setting up node floorplan.macro_placement/0 with openroad/macro_placement
+| INFO     | Setting up node floorplan.tapcell/0 with openroad/endcap_tapcell_insertion
+| INFO     | Setting up node floorplan.power_grid/0 with openroad/power_grid
+| INFO     | Setting up node floorplan.pin_placement/0 with openroad/pin_placement
+| INFO     | Setting up node place.global/0 with openroad/global_placement
+| INFO     | Setting up node place.repair_design/0 with openroad/repair_design
+| INFO     | Setting up node place.detailed/0 with openroad/detailed_placement
+| INFO     | Setting up node cts.clock_tree_synthesis/0 with openroad/clock_tree_synthesis
+| INFO     | Setting up node cts.repair_timing/0 with openroad/repair_timing
+| INFO     | Setting up node cts.fillcell/0 with openroad/fillercell_insertion
+| INFO     | Setting up node route.global/0 with openroad/global_route
+| INFO     | Setting up node route.repair_timing/0 with openroad/post_route_repair_timing
+| INFO     | Setting up node route.antenna_repair/0 with openroad/antenna_repair
+| INFO     | Setting up node route.detailed/0 with openroad/detailed_route
+| INFO     | Setting up node route.detailed_antenna_repair/0 with openroad/detailed_route_antenna_repair
+| INFO     | Setting up node dfm.metal_fill/0 with openroad/fillmetal_insertion
+| WARNING  | Removing dfm.metal_fill/0 due to metal fill is disabled
+| INFO     | Setting up node write.gds/0 with klayout/export
+| INFO     | Setting up node write.views/0 with openroad/write_data
+| INFO     | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | Tool 'klayout' found with version '0.30.7' in directory '/usr/bin'
+| INFO     | Found sc-dc-padring [library,gf180mcu_fd_io_5LM] data at /path/to/workspace/sc-dc-padring-osu1/sc_dc_padring
+| INFO     | Found osu1_sc [library,gf180mcu_osu_sc_gp12t3v3] data at /path/to/workspace/gf180mcu_osu_sc_repo/gf180mcu_osu_sc_gp12t3v3
+| INFO     | Found siliconcompiler [tool,openroad,task,clock_tree_synthesis] data at /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler
+| INFO     | Found openroad-ref [tool,openroad,task,clock_tree_synthesis] data at /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad
+| INFO     | Found scdc-osu1-data [library,gf180mcu_osu_sc_gp12t3v3] data at /path/to/workspace/sc-dc-plugin-osu1/scdc/libs
+| INFO     | Found refdir [tool,klayout,task,export] data at /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/klayout
+| INFO     | jtag_half_buf60...16 | synthesis            | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/synthesis/0
+| INFO     | jtag_half_buf60...16 | synthesis            | 0 | Running builtin task 'importfiles'
+| INFO     | jtag_half_buf60...16 | synthesis            | 0 | Finished task in 0.13s
+| INFO     | jtag_half_buf60...16 | floorplan.init       | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/floorplan.init/0
+| INFO     | jtag_half_buf60...16 | floorplan.init       | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | floorplan.init       | 0 | Found sc-common [tool,openroad,task,init_floorplan] data at /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/_common
+| INFO     | jtag_half_buf60...16 | floorplan.init       | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_init_floorplan.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | floorplan.init       | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | floorplan.init       | 0 | Number of warnings: 40
+| INFO     | jtag_half_buf60...16 | floorplan.init       | 0 | Finished task in 2.24s
+| INFO     | jtag_half_buf60...16 | floorplan.macro_p... | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/floorplan.macro_placement/0
+| INFO     | jtag_half_buf60...16 | floorplan.macro_p... | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | floorplan.macro_p... | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_macro_placement.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | floorplan.macro_p... | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | floorplan.macro_p... | 0 | Number of warnings: 3
+| INFO     | jtag_half_buf60...16 | floorplan.macro_p... | 0 | Finished task in 0.86s
+| INFO     | jtag_half_buf60...16 | floorplan.tapcell    | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/floorplan.tapcell/0
+| INFO     | jtag_half_buf60...16 | floorplan.tapcell    | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | floorplan.tapcell    | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_endcap_tapcell_insertion.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | floorplan.tapcell    | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | floorplan.tapcell    | 0 | Number of warnings: 4
+| INFO     | jtag_half_buf60...16 | floorplan.tapcell    | 0 | Finished task in 0.87s
+| INFO     | jtag_half_buf60...16 | floorplan.power_grid | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/floorplan.power_grid/0
+| INFO     | jtag_half_buf60...16 | floorplan.power_grid | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | floorplan.power_grid | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_power_grid.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | floorplan.power_grid | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | floorplan.power_grid | 0 | Number of warnings: 4
+| INFO     | jtag_half_buf60...16 | floorplan.power_grid | 0 | Finished task in 2.13s
+| INFO     | jtag_half_buf60...16 | floorplan.pin_pla... | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/floorplan.pin_placement/0
+| INFO     | jtag_half_buf60...16 | floorplan.pin_pla... | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | floorplan.pin_pla... | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_pin_placement.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | floorplan.pin_pla... | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | floorplan.pin_pla... | 0 | Number of warnings: 3
+| INFO     | jtag_half_buf60...16 | floorplan.pin_pla... | 0 | Finished task in 1.04s
+| INFO     | jtag_half_buf60...16 | place.global         | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/place.global/0
+| INFO     | jtag_half_buf60...16 | place.global         | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | place.global         | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_global_placement.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | place.global         | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | place.global         | 0 | Number of warnings: 3
+| INFO     | jtag_half_buf60...16 | place.global         | 0 | Finished task in 4.76s
+| INFO     | jtag_half_buf60...16 | place.repair_design  | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/place.repair_design/0
+| INFO     | jtag_half_buf60...16 | place.repair_design  | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | place.repair_design  | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_repair_design.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | place.repair_design  | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | place.repair_design  | 0 | Number of warnings: 4
+| INFO     | jtag_half_buf60...16 | place.repair_design  | 0 | Finished task in 1.20s
+| INFO     | jtag_half_buf60...16 | place.detailed       | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/place.detailed/0
+| INFO     | jtag_half_buf60...16 | place.detailed       | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | place.detailed       | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_detailed_placement.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | place.detailed       | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | place.detailed       | 0 | Number of warnings: 3
+| INFO     | jtag_half_buf60...16 | place.detailed       | 0 | Finished task in 1.26s
+| INFO     | jtag_half_buf60...16 | cts.clock_tree_sy... | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/cts.clock_tree_synthesis/0
+| INFO     | jtag_half_buf60...16 | cts.clock_tree_sy... | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | cts.clock_tree_sy... | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_clock_tree_synthesis.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | cts.clock_tree_sy... | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | cts.clock_tree_sy... | 0 | Number of warnings: 12
+| INFO     | jtag_half_buf60...16 | cts.clock_tree_sy... | 0 | Finished task in 2.80s
+| INFO     | jtag_half_buf60...16 | cts.repair_timing    | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/cts.repair_timing/0
+| INFO     | jtag_half_buf60...16 | cts.repair_timing    | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | cts.repair_timing    | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_repair_timing.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | cts.repair_timing    | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | cts.repair_timing    | 0 | Number of warnings: 4
+| INFO     | jtag_half_buf60...16 | cts.repair_timing    | 0 | Finished task in 2.31s
+| INFO     | jtag_half_buf60...16 | cts.fillcell         | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/cts.fillcell/0
+| INFO     | jtag_half_buf60...16 | cts.fillcell         | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | cts.fillcell         | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_fillercell_insertion.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | cts.fillcell         | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | cts.fillcell         | 0 | Number of warnings: 3
+| INFO     | jtag_half_buf60...16 | cts.fillcell         | 0 | Finished task in 3.03s
+| INFO     | jtag_half_buf60...16 | route.global         | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/route.global/0
+| INFO     | jtag_half_buf60...16 | route.global         | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | route.global         | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_global_route.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | route.global         | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | route.global         | 0 | Number of warnings: 3
+| INFO     | jtag_half_buf60...16 | route.global         | 0 | Finished task in 3.09s
+| INFO     | jtag_half_buf60...16 | route.repair_timing  | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/route.repair_timing/0
+| INFO     | jtag_half_buf60...16 | route.repair_timing  | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | route.repair_timing  | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_repair_timing.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | route.repair_timing  | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | route.repair_timing  | 0 | Number of warnings: 3
+| INFO     | jtag_half_buf60...16 | route.repair_timing  | 0 | Finished task in 4.21s
+| INFO     | jtag_half_buf60...16 | route.antenna_repair | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/route.antenna_repair/0
+| INFO     | jtag_half_buf60...16 | route.antenna_repair | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | route.antenna_repair | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_antenna_repair.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | route.antenna_repair | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | route.antenna_repair | 0 | Number of warnings: 3
+| INFO     | jtag_half_buf60...16 | route.antenna_repair | 0 | Finished task in 3.36s
+| INFO     | jtag_half_buf60...16 | route.detailed       | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/route.detailed/0
+| INFO     | jtag_half_buf60...16 | route.detailed       | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | route.detailed       | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_detailed_route.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | route.detailed       | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | route.detailed       | 0 | Number of warnings: 26
+| INFO     | jtag_half_buf60...16 | route.detailed       | 0 | Finished task in 43.13s
+| INFO     | jtag_half_buf60...16 | route.detailed_an... | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/route.detailed_antenna_repair/0
+| INFO     | jtag_half_buf60...16 | route.detailed_an... | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | route.detailed_an... | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_detailed_route_antenna_repair.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | route.detailed_an... | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | route.detailed_an... | 0 | Number of warnings: 18
+| INFO     | jtag_half_buf60...16 | route.detailed_an... | 0 | Finished task in 3.49s
+| INFO     | jtag_half_buf60...16 | write.gds            | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/write.gds/0
+| INFO     | jtag_half_buf60...16 | write.gds            | 0 | Tool 'klayout' found with version '0.30.7' in directory '/usr/bin'
+| INFO     | jtag_half_buf60...16 | write.gds            | 0 | klayout -z -nc -rx -r /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/klayout/scripts/klayout_export.py -rd SC_KLAYOUT_ROOT=/path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/klayout/scripts -rd SC_TOOLS_ROOT=/path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools -rd SC_ROOT=/path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler
+| INFO     | jtag_half_buf60...16 | write.gds            | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | write.gds            | 0 | Number of warnings: 0
+| INFO     | jtag_half_buf60...16 | write.gds            | 0 | Finished task in 5.85s
+| INFO     | jtag_half_buf60...16 | write.views          | 0 | Running in /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216/write.views/0
+| INFO     | jtag_half_buf60...16 | write.views          | 0 | Tool 'openroad' found with version '26Q2' in directory '/path/to/workspace/OpenROAD/bazel-bin'
+| INFO     | jtag_half_buf60...16 | write.views          | 0 | openroad /path/to/workspace/sc_env_038/lib/python3.10/site-packages/siliconcompiler/tools/openroad/scripts/apr/sc_write_data.tcl -no_init -threads 32 -metrics reports/metrics.json -exit
+| INFO     | jtag_half_buf60...16 | write.views          | 0 | Number of errors: 0
+| INFO     | jtag_half_buf60...16 | write.views          | 0 | Number of warnings: 67
+| INFO     | jtag_half_buf60...16 | write.views          | 0 | Finished task in 9.24s
+----------------------------------------------------------------------------
+SUMMARY  :
+design   : chip_top
+filesets : rtl, sdc
+jobdir   : /path/to/workspace/sc-dc-padring-osu1/build/chip_top/jtag_half_buf60_20261216
+pdk      : GF180_5LM_1TM_9K_9t
+mainlib  : gf180mcu_osu_sc_gp12t3v3
+asiclib  : gf180mcu_osu_sc_gp12t3v3, gf180mcu_fd_io_5LM, gf180mcu_fd_ip_sram__sram512x8m8wm1, gf180mcu_ws_ip__logo, gf180mcu_ws_ip__marker, gf180mcu_ws_ip__project_id, gf180mcu_ws_ip__qrcode_id, gf180mcu_ws_ip__shuttle_id
+
+               unit    synthesis/0    floorplan.i...0  floorplan.m...0  \
+errors                     ---               0                0          
+warnings                   ---               40               3          
+buffers                    ---               0                0          
+cellarea       um^2        ---           648341.000       648341.000     
+cells                      ---              1156             1156        
+drcs                       ---              ---              ---         
+drvs                       ---               50               50         
+fmax             Hz        ---              ---              ---         
+holdpaths                  ---              ---              ---         
+holdskew         ns        ---              ---              ---         
+holdslack        ns        ---              ---              ---         
+holdtns          ns        ---              ---              ---         
+holdwns          ns        ---              ---              ---         
+inverters                  ---               15               15         
+irdrop           mv        ---              ---              ---         
+leakagepower     mw        ---             12.420            ---         
+logicdepth                 ---               1               ---         
+macroarea      um^2        ---           124202.000       124202.000     
+macros                     ---               5                5          
+nets                       ---              384              384         
+padcellarea    um^2        ---          3873800.000      3873800.000     
+peakpower        mw        ---             36.474            ---         
+pins                       ---               56               56         
+registers                  ---              107              107         
+setuppaths                 ---              ---              ---         
+setupskew        ns        ---              ---              ---         
+setupslack       ns        ---             18.953           18.953       
+setuptns         ns        ---             0.000            0.000        
+setupwns         ns        ---             0.000            0.000        
+stdcellarea    um^2        ---           524139.000       524139.000     
+totalarea      um^2        ---          9916190.000      9916190.000     
+unconstrained              ---               55               55         
+utilization       %        ---             14.560           14.560       
+vias                       ---              ---              ---         
+wirelength       um        ---              ---              ---         
+memory            B      119.344M         282.184M         36.000k       
+exetime           s      0:00.001         0:02.092         0:00.715      
+tasktime          s      0:00.132         0:02.241         0:00.865      
+totaltime         s      0:00.132         0:02.373         0:03.237      
+
+               floorplan.t...0  floorplan.p...0  floorplan.p...0  \
+errors                0                0                0          
+warnings              4                4                3          
+buffers               0                0                0          
+cellarea          648341.000       648341.000       648341.000     
+cells                1156             1156             1156        
+drcs                 ---              ---              ---         
+drvs                  50               50               50         
+fmax                 ---              ---              ---         
+holdpaths            ---              ---              ---         
+holdskew             ---              ---              ---         
+holdslack            ---              ---              ---         
+holdtns              ---              ---              ---         
+holdwns              ---              ---              ---         
+inverters             15               15               15         
+irdrop               ---              ---              ---         
+leakagepower         ---              ---              ---         
+logicdepth           ---              ---               1          
+macroarea         124202.000       124202.000       124202.000     
+macros                5                5                5          
+nets                 384              384              384         
+padcellarea      3873800.000      3873800.000      3873800.000     
+peakpower            ---              ---              ---         
+pins                  56               56               56         
+registers            107              107              107         
+setuppaths           ---              ---              ---         
+setupskew            ---              ---              ---         
+setupslack           ---              ---             18.953       
+setuptns             ---              ---             0.000        
+setupwns             ---              ---             0.000        
+stdcellarea       524139.000       524139.000       524139.000     
+totalarea        9916190.000      9916190.000      9916190.000     
+unconstrained        ---              ---               55         
+utilization         14.560           14.560           14.560       
+vias                 ---              ---              ---         
+wirelength           ---              ---              ---         
+memory             168.000k         149.391M         32.000k       
+exetime            0:00.782         0:01.991         0:00.882      
+tasktime           0:00.872         0:02.135         0:01.038      
+totaltime          0:04.109         0:06.244         0:07.282      
+
+                place.global/0  place.repai...0  place.detai...0  \
+errors                0                0                0          
+warnings              3                4                3          
+buffers               2                11               11         
+cellarea          648396.000       655669.000       655669.000     
+cells                1158             1513             1513        
+drcs                 ---              ---              ---         
+drvs                  50               50               50         
+fmax               85.548M          85.548M          85.424M       
+holdpaths            ---               79               79         
+holdskew             ---              ---              ---         
+holdslack            ---              ---              ---         
+holdtns              ---              ---              ---         
+holdwns              ---              ---              ---         
+inverters             15               15               15         
+irdrop               ---              ---              ---         
+leakagepower        12.420           12.420           12.420       
+logicdepth            1                1                1          
+macroarea         124202.000       124202.000       124202.000     
+macros                5                5                5          
+nets                 386              741              741         
+padcellarea      3873800.000      3873800.000      3873800.000     
+peakpower           36.230           36.525           36.545       
+pins                  56               56               56         
+registers            107              107              107         
+setuppaths           ---               0                0          
+setupskew            ---              ---              ---         
+setupslack          18.928           18.928           18.935       
+setuptns            0.000            0.000            0.000        
+setupwns            0.000            0.000            0.000        
+stdcellarea       524194.000       531467.000       531467.000     
+totalarea        9916190.000      9916190.000      9916190.000     
+unconstrained         55               55               55         
+utilization         14.561           14.724           14.724       
+vias                 ---              ---              ---         
+wirelength           ---              ---              ---         
+memory             347.262M         36.000k          155.602M      
+exetime            0:04.604         0:01.094         0:01.104      
+tasktime           0:04.764         0:01.197         0:01.262      
+totaltime          0:12.046         0:13.243         0:14.505      
+
+               cts.clock_t...0  cts.repair_...0   cts.fillcell/0  \
+errors                0                0                0          
+warnings              12               4                3          
+buffers               55              892              892         
+cellarea          657821.000       681098.000       681098.000     
+cells                1571             2408             2408        
+drcs                 ---              ---              ---         
+drvs                  50               50               50         
+fmax               72.992M          73.102M          73.102M       
+holdpaths             79               0                0          
+holdskew            1.260            1.298             ---         
+holdslack           -1.855           0.204            0.204        
+holdtns            -54.356           0.000            0.000        
+holdwns             -1.855           0.000            0.000        
+inverters             29               29               29         
+irdrop               ---              ---              ---         
+leakagepower        12.420           12.420           12.420       
+logicdepth            12               12               12         
+macroarea         124202.000       124202.000       124202.000     
+macros                5                5                5          
+nets                 788              1625             1625        
+padcellarea      3873800.000      3873800.000      3873800.000     
+peakpower           36.567           36.605           36.605       
+pins                  56               56               56         
+registers            107              107              107         
+setuppaths            0                0                0          
+setupskew           1.236            1.279             ---         
+setupslack          18.562           18.562           18.562       
+setuptns            0.000            0.000            0.000        
+setupwns            0.000            0.000            0.000        
+stdcellarea       533619.000       556897.000       556897.000     
+totalarea        9916190.000      9916190.000      9916190.000     
+unconstrained         55               55               55         
+utilization         14.773           15.296           15.296       
+vias                 ---              ---              ---         
+wirelength           ---              ---              ---         
+memory             167.977M         187.375M         246.805M      
+exetime            0:02.635         0:02.136         0:02.865      
+tasktime           0:02.801         0:02.310         0:03.032      
+totaltime          0:17.306         0:19.617         0:22.648      
+
+                route.global/0  route.repai...0  route.anten...0  \
+errors                0                0                0          
+warnings              3                3                3          
+buffers              892              892              892         
+cellarea          681098.000       681098.000       681098.000     
+cells                2408             2408             2408        
+drcs                 ---              ---              ---         
+drvs                  50               50               50         
+fmax               72.881M          72.881M          72.881M       
+holdpaths             0                0                0          
+holdskew            1.305            1.305            1.305        
+holdslack           0.219            0.219            0.219        
+holdtns             0.000            0.000            0.000        
+holdwns             0.000            0.000            0.000        
+inverters             29               29               29         
+irdrop               ---              ---              ---         
+leakagepower        12.420           12.420           12.420       
+logicdepth            12               12               12         
+macroarea         124202.000       124202.000       124202.000     
+macros                5                5                5          
+nets                 1625             1625             1625        
+padcellarea      3873800.000      3873800.000      3873800.000     
+peakpower           36.616           36.616           36.616       
+pins                  56               56               56         
+registers            107              107              107         
+setuppaths            0                0                0          
+setupskew           1.286            1.286            1.286        
+setupslack          18.550           18.550           18.550       
+setuptns            0.000            0.000            0.000        
+setupwns            0.000            0.000            0.000        
+stdcellarea       556897.000       556897.000       556897.000     
+totalarea        9916190.000      9916190.000      9916190.000     
+unconstrained         55               55               55         
+utilization         15.296           15.296           15.296       
+vias                 4759             ---              ---         
+wirelength        109401.000       109401.000          ---         
+memory             372.926M         508.020M         337.848M      
+exetime            0:02.907         0:04.092         0:03.196      
+tasktime           0:03.092         0:04.207         0:03.363      
+totaltime          0:25.741         0:29.947         0:33.311      
+
+               route.detai...0  route.detai...0    write.gds/0    \
+errors                0                0                0          
+warnings              26               18               0          
+buffers              892              892              ---         
+cellarea          681098.000       681098.000          ---         
+cells                2408             2408             ---         
+drcs                  0               ---              ---         
+drvs                  50               50              ---         
+fmax               77.420M          77.420M            ---         
+holdpaths             0                0               ---         
+holdskew            1.273            1.273             ---         
+holdslack           0.032            0.032             ---         
+holdtns             0.000            0.000             ---         
+holdwns             0.000            0.000             ---         
+inverters             29               29              ---         
+irdrop               ---              ---              ---         
+leakagepower        12.420           12.420            ---         
+logicdepth            12               12              ---         
+macroarea         124202.000       124202.000          ---         
+macros                5                5               ---         
+nets                 1625             1625             ---         
+padcellarea      3873800.000      3873800.000          ---         
+peakpower           36.524           36.524            ---         
+pins                  56               56              ---         
+registers            107              107              ---         
+setuppaths            0                0               ---         
+setupskew           1.245            1.245             ---         
+setupslack          18.668           18.668            ---         
+setuptns            0.000            0.000             ---         
+setupwns            0.000            0.000             ---         
+stdcellarea       556897.000       556897.000          ---         
+totalarea        9916190.000      9916190.000      9551880.000     
+unconstrained         55               55              ---         
+utilization         15.296           15.296            ---         
+vias                 5306             ---              ---         
+wirelength        78269.000           ---              ---         
+memory             985.707M         393.035M          1.254G       
+exetime            0:42.956         0:03.305         0:05.569      
+tasktime           0:43.132         0:03.488         0:05.851      
+totaltime          1:16.443         1:19.931         1:25.782      
+
+                write.views/0   
+errors                0         
+warnings              67        
+buffers              892        
+cellarea          681098.000    
+cells                2408       
+drcs                 ---        
+drvs                  50        
+fmax               74.099M      
+holdpaths             0         
+holdskew            1.274       
+holdslack           0.182       
+holdtns             0.000       
+holdwns             0.000       
+inverters             29        
+irdrop              0.876       
+leakagepower        12.420      
+logicdepth            12        
+macroarea         124202.000    
+macros                5         
+nets                 1625       
+padcellarea      3873800.000    
+peakpower           36.602      
+pins                  56        
+registers            107        
+setuppaths            0         
+setupskew           1.236       
+setupslack          18.565      
+setuptns            0.000       
+setupwns            0.000       
+stdcellarea       556897.000    
+totalarea        9916190.000    
+unconstrained         55        
+utilization         15.296      
+vias                 ---        
+wirelength           ---        
+memory             430.098M     
+exetime            0:09.055     
+tasktime           0:09.241     
+totaltime          1:35.022     
+----------------------------------------------------------------------------

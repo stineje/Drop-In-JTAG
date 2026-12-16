@@ -1,0 +1,42 @@
+PNR job: jtag_half_buf60_20261216
+
+Pad ring repository base commit:
+0397791ec12ee280ed2575016c2b0113a5ada6ba
+
+DC plugin repository commit:
+06aa98e6db33bd2ba8c8f430d765e749c9d6e44c
+
+OpenROAD release: 26Q2
+SiliconCompiler: 0.38.5
+Synopsys Design Compiler: W-2024.09-SP4-1
+
+Wafer.space precheck: 1.8.3
+Finalization container tag: 1.8.2-verified
+
+PDK: gf180mcuD
+
+Precheck PDK revision:
+354ca965b3ea7bc881dc849e27f00d1e1d7a2376
+
+I/O cell layout PDK revision:
+354ca965b3ea7bc881dc849e27f00d1e1d7a2376
+
+Seal ring and fill PDK revision:
+90e033ba34bd5ee3091c8ea0d61c04c5f038fd74
+
+Standard-cell library: gf180mcu_osu_sc_gp12t3v3
+
+Synthesis library hashes:
+synth_lib_files.sha256
+
+P&R library hashes:
+pnr_lib_files.sha256
+
+P&R configuration:
+--slot 0p5x1
+--no-sram
+--max-wire-length 200
+--antenna-wire-limit 150
+--post-route-repair
+--hold-margin 0.2
+hold repair -max_buffer_percent 60

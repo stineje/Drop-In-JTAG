@@ -1,0 +1,5 @@
+Global connection rules: 4
+  Instances: ".*" with pins "VDD" connect to "VDD"
+  Instances: ".*" with pins "VSS" connect to "VSS"
+  Instances: ".*" with pins "DVDD" connect to "VDD"
+  Instances: ".*" with pins "DVSS" connect to "VSS"

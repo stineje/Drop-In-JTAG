@@ -1,0 +1,41 @@
+ 
+****************************************
+check_design summary:
+Version:     W-2024.09-SP4-1
+Date:        Wed Dec 16 11:30:30 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Cells                                                              26
+    Cells do not drive (LINT-1)                                    21
+    Cells do not have output pins (LINT-10)                         5
+--------------------------------------------------------------------------------
+
+Warning: In design 'chip_top', cell 'dvdd_pads_0__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'dvdd_pads_1__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'dvdd_pads_2__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'dvdd_pads_3__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'dvdd_pads_4__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'dvdd_pads_5__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'dvdd_pads_6__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'dvss_pads_0__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'dvss_pads_1__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'dvss_pads_2__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'dvss_pads_3__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'dvss_pads_4__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'dvss_pads_5__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'dvss_pads_6__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'vdd_pads_0__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'vss_pads_0__pad' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'qrcode_id' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'shuttle_id' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'project_id' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'marker' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'wafer_space_logo' does not drive any nets. (LINT-1)
+Warning: In design 'chip_top', cell 'qrcode_id' has no output pins. (LINT-10)
+Warning: In design 'chip_top', cell 'shuttle_id' has no output pins. (LINT-10)
+Warning: In design 'chip_top', cell 'project_id' has no output pins. (LINT-10)
+Warning: In design 'chip_top', cell 'marker' has no output pins. (LINT-10)
+Warning: In design 'chip_top', cell 'wafer_space_logo' has no output pins. (LINT-10)
+1

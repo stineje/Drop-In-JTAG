@@ -1,0 +1,1124 @@
+/////////////////////////////////////////////////////////////
+// Created by: Synopsys DC Ultra(TM) in wire load mode
+// Version   : W-2024.09-SP4-1
+// Date      : Wed Dec 16 11:30:30 2026
+/////////////////////////////////////////////////////////////
+
+
+module chip_top ( clk_PAD, rst_n_PAD, input_PAD, bidir_PAD, analog_PAD );
+  inout [3:0] input_PAD;
+  inout [43:0] bidir_PAD;
+  inout [5:0] analog_PAD;
+  inout clk_PAD,  rst_n_PAD;
+  wire   clk_PAD2CORE, rst_n_PAD2CORE, i_chip_core_i_top_accum_bsr_chain4,
+         i_chip_core_i_top_accum_bsr_chain3,
+         i_chip_core_i_top_accum_bsr_chain2,
+         i_chip_core_i_top_accum_bsr_chain1, i_chip_core_i_top_accum_dbgclk,
+         i_chip_core_i_top_accum_bsr_shift, i_chip_core_i_top_accum_bsr_clk,
+         i_chip_core_i_top_accum_bsr_tdo, i_chip_core_i_top_accum_dm_reset,
+         i_chip_core_i_top_accum_jtag_step_prev,
+         i_chip_core_i_top_accum_jtag_clk_gate,
+         i_chip_core_i_top_accum_jtag_dbg_resume,
+         i_chip_core_i_top_accum_jtag_dbg_step,
+         i_chip_core_i_top_accum_jtag__1_net_,
+         i_chip_core_i_top_accum_jtag_dbg_halt,
+         i_chip_core_i_top_accum_jtag_dbg_rst,
+         i_chip_core_i_top_accum_jtag__0_net_,
+         i_chip_core_i_top_accum_jtag_tdo_id,
+         i_chip_core_i_top_accum_jtag_tdo_br,
+         i_chip_core_i_top_accum_jtag_tdo_ir,
+         i_chip_core_i_top_accum_jtag_select,
+         i_chip_core_i_top_accum_jtag_captureDR,
+         i_chip_core_i_top_accum_jtag_captureIR,
+         i_chip_core_i_top_accum_jtag_tdo_en, i_chip_core_i_top_accum_dut_N23,
+         i_chip_core_i_top_accum_dut_N22, i_chip_core_i_top_accum_dut_N21,
+         i_chip_core_i_top_accum_dut_N20, i_chip_core_i_top_accum_dut_N19,
+         i_chip_core_i_top_accum_dut_N18,
+         i_chip_core_i_top_accum_op_bsr_shift_reg_1_,
+         i_chip_core_i_top_accum_jtag_fsm_N85,
+         i_chip_core_i_top_accum_jtag_fsm_tck_n,
+         i_chip_core_i_top_accum_jtag_fsm_N83,
+         i_chip_core_i_top_accum_jtag_fsm_N82,
+         i_chip_core_i_top_accum_jtag_fsm_N81,
+         i_chip_core_i_top_accum_jtag_fsm_N80,
+         i_chip_core_i_top_accum_jtag_didr_N34,
+         i_chip_core_i_top_accum_jtag_didr_N32,
+         i_chip_core_i_top_accum_jtag_didr_N31,
+         i_chip_core_i_top_accum_jtag_didr_N30,
+         i_chip_core_i_top_accum_jtag_didr_N29,
+         i_chip_core_i_top_accum_jtag_didr_N28,
+         i_chip_core_i_top_accum_jtag_didr_N27,
+         i_chip_core_i_top_accum_jtag_didr_N26,
+         i_chip_core_i_top_accum_jtag_didr_N25,
+         i_chip_core_i_top_accum_jtag_didr_N24,
+         i_chip_core_i_top_accum_jtag_didr_N23,
+         i_chip_core_i_top_accum_jtag_didr_N22,
+         i_chip_core_i_top_accum_jtag_didr_N21,
+         i_chip_core_i_top_accum_jtag_didr_N20,
+         i_chip_core_i_top_accum_jtag_didr_N19,
+         i_chip_core_i_top_accum_jtag_didr_N18,
+         i_chip_core_i_top_accum_jtag_didr_N17,
+         i_chip_core_i_top_accum_jtag_didr_N16,
+         i_chip_core_i_top_accum_jtag_didr_N15,
+         i_chip_core_i_top_accum_jtag_didr_N14,
+         i_chip_core_i_top_accum_jtag_didr_N13,
+         i_chip_core_i_top_accum_jtag_didr_N12,
+         i_chip_core_i_top_accum_jtag_didr_N11,
+         i_chip_core_i_top_accum_jtag_didr_N10,
+         i_chip_core_i_top_accum_jtag_didr_N9,
+         i_chip_core_i_top_accum_jtag_didr_N8,
+         i_chip_core_i_top_accum_jtag_didr_N7,
+         i_chip_core_i_top_accum_jtag_didr_N6,
+         i_chip_core_i_top_accum_jtag_didr_N5,
+         i_chip_core_i_top_accum_jtag_didr_N4,
+         i_chip_core_i_top_accum_jtag_didr_N3,
+         i_chip_core_i_top_accum_jtag_didr_N2,
+         i_chip_core_i_top_accum_jtag_logicrst_mid,
+         i_chip_core_i_top_accum_op_bsr_genblk1_0__bsr_cell_state_in,
+         i_chip_core_i_top_accum_jtag_dbgresume_mid,
+         i_chip_core_i_top_accum_jtag_dbgstep_mid,
+         i_chip_core_i_top_accum_jtag_dbghalt_mid,
+         i_chip_core_i_top_accum_jtag_dbgrst_mid,
+         i_chip_core_i_top_accum_flags_bsr_genblk1_2__bsr_cell_state_in,
+         i_chip_core_i_top_accum_flags_bsr_genblk1_1__bsr_cell_state_in,
+         i_chip_core_i_top_accum_flags_bsr_genblk1_0__bsr_cell_state_in,
+         i_chip_core_i_top_accum_result_bsr_genblk1_7__bsr_cell_state_in,
+         i_chip_core_i_top_accum_result_bsr_genblk1_6__bsr_cell_state_in,
+         i_chip_core_i_top_accum_result_bsr_genblk1_5__bsr_cell_state_in,
+         i_chip_core_i_top_accum_result_bsr_genblk1_4__bsr_cell_state_in,
+         i_chip_core_i_top_accum_result_bsr_genblk1_3__bsr_cell_state_in,
+         i_chip_core_i_top_accum_result_bsr_genblk1_2__bsr_cell_state_in,
+         i_chip_core_i_top_accum_result_bsr_genblk1_1__bsr_cell_state_in,
+         i_chip_core_i_top_accum_result_bsr_genblk1_0__bsr_cell_state_in,
+         i_chip_core_i_top_accum_acc_bsr_genblk1_7__bsr_cell_state_in,
+         i_chip_core_i_top_accum_acc_bsr_genblk1_6__bsr_cell_state_in,
+         i_chip_core_i_top_accum_acc_bsr_genblk1_5__bsr_cell_state_in,
+         i_chip_core_i_top_accum_acc_bsr_genblk1_4__bsr_cell_state_in,
+         i_chip_core_i_top_accum_acc_bsr_genblk1_3__bsr_cell_state_in,
+         i_chip_core_i_top_accum_acc_bsr_genblk1_2__bsr_cell_state_in,
+         i_chip_core_i_top_accum_acc_bsr_genblk1_1__bsr_cell_state_in,
+         i_chip_core_i_top_accum_acc_bsr_genblk1_0__bsr_cell_state_in,
+         i_chip_core_i_top_accum_operand_bsr_genblk1_7__bsr_cell_state_in,
+         i_chip_core_i_top_accum_operand_bsr_genblk1_6__bsr_cell_state_in,
+         i_chip_core_i_top_accum_operand_bsr_genblk1_5__bsr_cell_state_in,
+         i_chip_core_i_top_accum_operand_bsr_genblk1_4__bsr_cell_state_in,
+         i_chip_core_i_top_accum_operand_bsr_genblk1_3__bsr_cell_state_in,
+         i_chip_core_i_top_accum_operand_bsr_genblk1_2__bsr_cell_state_in,
+         i_chip_core_i_top_accum_operand_bsr_genblk1_1__bsr_cell_state_in,
+         i_chip_core_i_top_accum_operand_bsr_genblk1_0__bsr_cell_state_in,
+         i_chip_core_i_top_accum_op_bsr_genblk1_1__bsr_cell_state_in, net1504,
+         n157, n158, n161, n162, n163, n164, n165, n166, n167, n168, n169,
+         n170, n171, n172, n173, n174, n175, n176, n177, n178, n179, n180,
+         n181, n182, n183, n184, n185, n186, n187, n188, n189, n190, n191,
+         n192, n193, n194, n195, n196, n197, n198, n199, n200, n201, n202,
+         n203, n204, n205, n206, n207, n208, n209, n210, n211, n212, n213,
+         n214, n215, n216, n217, n218, n219, n220, n221, n222, n223, n224,
+         n225, n226, n227, n228, n229, n230, n231, n232, n233, n234, n235,
+         n236, n237, n238, n239, n240, n241, n242, n243, n244, n245, n246,
+         n247, n248, n249, n250, n251, n252, n253, n254, n255, n256, n257,
+         n258, n259, n260, n261, n262, n263, n264, n265, n266, n267, n268,
+         n269, n270, n271, n272, n273, n274, n275, n276, n277, n278, n279,
+         n280, n281, n282, n283, n284, n285;
+  wire   [3:0] input_PAD2CORE;
+  wire   [1:0] bidir_CORE2PAD;
+  wire   [7:1] i_chip_core_i_top_accum_acc_internal;
+  wire   [1:0] i_chip_core_i_top_accum_jtag_debug_state;
+  wire   [9:0] i_chip_core_i_top_accum_jtag_instructions;
+  wire   [7:1] i_chip_core_i_top_accum_operand_bsr_shift_reg;
+  wire   [2:1] i_chip_core_i_top_accum_flags_bsr_shift_reg;
+  wire   [7:1] i_chip_core_i_top_accum_result_bsr_shift_reg;
+  wire   [7:1] i_chip_core_i_top_accum_acc_bsr_shift_reg;
+  wire   [2:0] i_chip_core_i_top_accum_jtag_fsm_State;
+  wire   [9:0] i_chip_core_i_top_accum_jtag_ir_decoded;
+  wire   [3:1] i_chip_core_i_top_accum_jtag_ir_shift_reg;
+  wire   [31:1] i_chip_core_i_top_accum_jtag_didr_shift_reg;
+  tri   clk_PAD;
+  tri   rst_n_PAD;
+  tri   [3:0] input_PAD;
+  tri   [43:0] bidir_PAD;
+  tri   [5:0] analog_PAD;
+
+  gf180mcu_fd_io__dvdd dvdd_pads_0__pad (  );
+  gf180mcu_fd_io__dvdd dvdd_pads_1__pad (  );
+  gf180mcu_fd_io__dvdd dvdd_pads_2__pad (  );
+  gf180mcu_fd_io__dvdd dvdd_pads_3__pad (  );
+  gf180mcu_fd_io__dvdd dvdd_pads_4__pad (  );
+  gf180mcu_fd_io__dvdd dvdd_pads_5__pad (  );
+  gf180mcu_fd_io__dvdd dvdd_pads_6__pad (  );
+  gf180mcu_fd_io__dvss dvss_pads_0__pad (  );
+  gf180mcu_fd_io__dvss dvss_pads_1__pad (  );
+  gf180mcu_fd_io__dvss dvss_pads_2__pad (  );
+  gf180mcu_fd_io__dvss dvss_pads_3__pad (  );
+  gf180mcu_fd_io__dvss dvss_pads_4__pad (  );
+  gf180mcu_fd_io__dvss dvss_pads_5__pad (  );
+  gf180mcu_fd_io__dvss dvss_pads_6__pad (  );
+  gf180mcu_fd_io__dvdd vdd_pads_0__pad (  );
+  gf180mcu_fd_io__dvss vss_pads_0__pad (  );
+  gf180mcu_fd_io__in_s clk_pad ( .PAD(clk_PAD), .PD(n175), .PU(n175), .Y(
+        clk_PAD2CORE) );
+  gf180mcu_fd_io__in_c rst_n_pad ( .PAD(rst_n_PAD), .PD(n175), .PU(n175), .Y(
+        rst_n_PAD2CORE) );
+  gf180mcu_fd_io__in_c inputs_0__pad ( .PAD(input_PAD[0]), .PD(n175), .PU(
+        net1504), .Y(input_PAD2CORE[0]) );
+  gf180mcu_fd_io__in_c inputs_1__pad ( .PAD(input_PAD[1]), .PD(net1504), .PU(
+        n175), .Y(input_PAD2CORE[1]) );
+  gf180mcu_fd_io__in_c inputs_2__pad ( .PAD(input_PAD[2]), .PD(n175), .PU(
+        net1504), .Y(input_PAD2CORE[2]) );
+  gf180mcu_fd_io__in_c inputs_3__pad ( .PAD(input_PAD[3]), .PD(n175), .PU(
+        net1504), .Y(input_PAD2CORE[3]) );
+  gf180mcu_fd_io__bi_24t bidir_0__pad ( .A(bidir_CORE2PAD[0]), .CS(n175), .IE(
+        n175), .OE(net1504), .PD(n175), .PU(n175), .SL(n175), .PAD(
+        bidir_PAD[0]) );
+  gf180mcu_fd_io__bi_24t bidir_1__pad ( .A(bidir_CORE2PAD[1]), .CS(n175), .IE(
+        n175), .OE(net1504), .PD(n175), .PU(n175), .SL(n175), .PAD(
+        bidir_PAD[1]) );
+  gf180mcu_fd_io__bi_24t bidir_2__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        net1504), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[2]) );
+  gf180mcu_fd_io__bi_24t bidir_3__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[3]) );
+  gf180mcu_fd_io__bi_24t bidir_4__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[4]) );
+  gf180mcu_fd_io__bi_24t bidir_5__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[5]) );
+  gf180mcu_fd_io__bi_24t bidir_6__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[6]) );
+  gf180mcu_fd_io__bi_24t bidir_7__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[7]) );
+  gf180mcu_fd_io__bi_24t bidir_8__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[8]) );
+  gf180mcu_fd_io__bi_24t bidir_9__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[9]) );
+  gf180mcu_fd_io__bi_24t bidir_10__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[10]) );
+  gf180mcu_fd_io__bi_24t bidir_11__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[11]) );
+  gf180mcu_fd_io__bi_24t bidir_12__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[12]) );
+  gf180mcu_fd_io__bi_24t bidir_13__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[13]) );
+  gf180mcu_fd_io__bi_24t bidir_14__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[14]) );
+  gf180mcu_fd_io__bi_24t bidir_15__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[15]) );
+  gf180mcu_fd_io__bi_24t bidir_16__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[16]) );
+  gf180mcu_fd_io__bi_24t bidir_17__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[17]) );
+  gf180mcu_fd_io__bi_24t bidir_18__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[18]) );
+  gf180mcu_fd_io__bi_24t bidir_19__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[19]) );
+  gf180mcu_fd_io__bi_24t bidir_20__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[20]) );
+  gf180mcu_fd_io__bi_24t bidir_21__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[21]) );
+  gf180mcu_fd_io__bi_24t bidir_22__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[22]) );
+  gf180mcu_fd_io__bi_24t bidir_23__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[23]) );
+  gf180mcu_fd_io__bi_24t bidir_24__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[24]) );
+  gf180mcu_fd_io__bi_24t bidir_25__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[25]) );
+  gf180mcu_fd_io__bi_24t bidir_26__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[26]) );
+  gf180mcu_fd_io__bi_24t bidir_27__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[27]) );
+  gf180mcu_fd_io__bi_24t bidir_28__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[28]) );
+  gf180mcu_fd_io__bi_24t bidir_29__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[29]) );
+  gf180mcu_fd_io__bi_24t bidir_30__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[30]) );
+  gf180mcu_fd_io__bi_24t bidir_31__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[31]) );
+  gf180mcu_fd_io__bi_24t bidir_32__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[32]) );
+  gf180mcu_fd_io__bi_24t bidir_33__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[33]) );
+  gf180mcu_fd_io__bi_24t bidir_34__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[34]) );
+  gf180mcu_fd_io__bi_24t bidir_35__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[35]) );
+  gf180mcu_fd_io__bi_24t bidir_36__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[36]) );
+  gf180mcu_fd_io__bi_24t bidir_37__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[37]) );
+  gf180mcu_fd_io__bi_24t bidir_38__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[38]) );
+  gf180mcu_fd_io__bi_24t bidir_39__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[39]) );
+  gf180mcu_fd_io__bi_24t bidir_40__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[40]) );
+  gf180mcu_fd_io__bi_24t bidir_41__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[41]) );
+  gf180mcu_fd_io__bi_24t bidir_42__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[42]) );
+  gf180mcu_fd_io__bi_24t bidir_43__pad ( .A(n175), .CS(n175), .IE(n175), .OE(
+        n175), .PD(n175), .PU(n175), .SL(n175), .PAD(bidir_PAD[43]) );
+  gf180mcu_fd_io__asig_5p0 analog_0__pad ( .ASIG5V(analog_PAD[0]) );
+  gf180mcu_fd_io__asig_5p0 analog_1__pad ( .ASIG5V(analog_PAD[1]) );
+  gf180mcu_fd_io__asig_5p0 analog_2__pad ( .ASIG5V(analog_PAD[2]) );
+  gf180mcu_fd_io__asig_5p0 analog_3__pad ( .ASIG5V(analog_PAD[3]) );
+  gf180mcu_fd_io__asig_5p0 analog_4__pad ( .ASIG5V(analog_PAD[4]) );
+  gf180mcu_fd_io__asig_5p0 analog_5__pad ( .ASIG5V(analog_PAD[5]) );
+  gf180mcu_ws_ip__qrcode_id qrcode_id (  );
+  gf180mcu_ws_ip__shuttle_id shuttle_id (  );
+  gf180mcu_ws_ip__project_id project_id (  );
+  gf180mcu_ws_ip__marker marker (  );
+  gf180mcu_ws_ip__logo wafer_space_logo (  );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 i_chip_core_i_top_accum_jtag_fsm_tck_phase_inv ( 
+        .A(input_PAD2CORE[1]), .Y(i_chip_core_i_top_accum_jtag_fsm_tck_n) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_fsm_State_reg_3_ ( 
+        .D(i_chip_core_i_top_accum_jtag_fsm_N83), .CLK(input_PAD2CORE[1]), .R(
+        net1504), .S(n179), .Q(i_chip_core_i_top_accum_jtag_select) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_fsm_State_reg_1_ ( 
+        .D(i_chip_core_i_top_accum_jtag_fsm_N81), .CLK(input_PAD2CORE[1]), .R(
+        net1504), .S(n179), .Q(i_chip_core_i_top_accum_jtag_fsm_State[1]), 
+        .QN(n264) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_fsm_State_reg_0_ ( 
+        .D(i_chip_core_i_top_accum_jtag_fsm_N80), .CLK(input_PAD2CORE[1]), .R(
+        net1504), .S(n179), .Q(i_chip_core_i_top_accum_jtag_fsm_State[0]) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_fsm_State_reg_2_ ( 
+        .D(i_chip_core_i_top_accum_jtag_fsm_N82), .CLK(input_PAD2CORE[1]), .R(
+        net1504), .S(n179), .Q(i_chip_core_i_top_accum_jtag_fsm_State[2]), 
+        .QN(n276) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_ir_instructions_reg_1_ ( 
+        .D(i_chip_core_i_top_accum_jtag_ir_decoded[1]), .CLK(n168), .R(net1504), .S(n179), .Q(i_chip_core_i_top_accum_jtag_instructions[1]) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_fsm_tdo_en_reg ( 
+        .D(i_chip_core_i_top_accum_jtag_fsm_N85), .CLK(
+        i_chip_core_i_top_accum_jtag_fsm_tck_n), .R(n179), .S(net1504), .Q(
+        i_chip_core_i_top_accum_jtag_tdo_en) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_fsm_captureIR_reg ( 
+        .D(n171), .CLK(i_chip_core_i_top_accum_jtag_fsm_tck_n), .R(n179), .S(
+        net1504), .Q(i_chip_core_i_top_accum_jtag_captureIR) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_fsm_captureDR_reg ( 
+        .D(n170), .CLK(i_chip_core_i_top_accum_jtag_fsm_tck_n), .R(n179), .S(
+        net1504), .Q(i_chip_core_i_top_accum_jtag_captureDR), .QN(n278) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_fsm_shiftDR_reg ( 
+        .D(n169), .CLK(i_chip_core_i_top_accum_jtag_fsm_tck_n), .R(n179), .S(
+        net1504), .Q(i_chip_core_i_top_accum_bsr_shift), .QN(n275) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_ir_instructions_reg_0_ ( 
+        .D(i_chip_core_i_top_accum_jtag_ir_decoded[0]), .CLK(n168), .R(n179), 
+        .S(net1504), .Q(i_chip_core_i_top_accum_jtag_instructions[0]) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_ir_instructions_reg_5_ ( 
+        .D(i_chip_core_i_top_accum_jtag_ir_decoded[5]), .CLK(n168), .R(n179), 
+        .S(net1504), .Q(i_chip_core_i_top_accum_jtag_instructions[5]) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_ir_instructions_reg_3_ ( 
+        .D(i_chip_core_i_top_accum_jtag_ir_decoded[3]), .CLK(n168), .R(n179), 
+        .S(net1504), .Q(i_chip_core_i_top_accum_jtag_instructions[3]) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_ir_instructions_reg_7_ ( 
+        .D(i_chip_core_i_top_accum_jtag_ir_decoded[7]), .CLK(n168), .R(n179), 
+        .S(net1504), .Q(i_chip_core_i_top_accum_jtag_instructions[7]), .QN(
+        n284) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_ir_instructions_reg_9_ ( 
+        .D(i_chip_core_i_top_accum_jtag_ir_decoded[9]), .CLK(n168), .R(n179), 
+        .S(net1504), .Q(i_chip_core_i_top_accum_jtag_instructions[9]), .QN(
+        n281) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_ir_instructions_reg_4_ ( 
+        .D(i_chip_core_i_top_accum_jtag_ir_decoded[4]), .CLK(n168), .R(n179), 
+        .S(net1504), .Q(i_chip_core_i_top_accum_jtag_instructions[4]) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_ir_instructions_reg_2_ ( 
+        .D(i_chip_core_i_top_accum_jtag_ir_decoded[2]), .CLK(n168), .R(n179), 
+        .S(net1504), .QN(n283) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_ir_instructions_reg_6_ ( 
+        .D(i_chip_core_i_top_accum_jtag_ir_decoded[6]), .CLK(n168), .R(n179), 
+        .S(net1504), .Q(i_chip_core_i_top_accum_jtag_instructions[6]), .QN(
+        n266) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_ir_instructions_reg_8_ ( 
+        .D(i_chip_core_i_top_accum_jtag_ir_decoded[8]), .CLK(n168), .R(n179), 
+        .S(net1504), .Q(i_chip_core_i_top_accum_jtag_instructions[8]), .QN(
+        n282) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_step_prev_reg ( 
+        .D(i_chip_core_i_top_accum_jtag_dbg_step), .CLK(clk_PAD2CORE), .R(
+        i_chip_core_i_top_accum_jtag_dbg_rst), .S(net1504), .Q(
+        i_chip_core_i_top_accum_jtag_step_prev) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_debug_state_reg_1_ ( 
+        .D(n162), .CLK(clk_PAD2CORE), .R(i_chip_core_i_top_accum_jtag_dbg_rst), 
+        .S(net1504), .Q(i_chip_core_i_top_accum_jtag_debug_state[1]) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_debug_state_reg_0_ ( 
+        .D(n161), .CLK(clk_PAD2CORE), .R(i_chip_core_i_top_accum_jtag_dbg_rst), 
+        .S(net1504), .Q(i_chip_core_i_top_accum_jtag_debug_state[0]), .QN(n274) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_dut_acc_reg_1_ ( 
+        .D(n263), .CLK(i_chip_core_i_top_accum_dbgclk), .R(n157), .S(net1504), 
+        .Q(i_chip_core_i_top_accum_acc_internal[1]), .QN(n263) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_dut_acc_reg_2_ ( 
+        .D(i_chip_core_i_top_accum_dut_N18), .CLK(
+        i_chip_core_i_top_accum_dbgclk), .R(n157), .S(net1504), .Q(
+        i_chip_core_i_top_accum_acc_internal[2]) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_dut_acc_reg_3_ ( 
+        .D(i_chip_core_i_top_accum_dut_N19), .CLK(
+        i_chip_core_i_top_accum_dbgclk), .R(n157), .S(net1504), .Q(
+        i_chip_core_i_top_accum_acc_internal[3]), .QN(n268) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_dut_acc_reg_4_ ( 
+        .D(i_chip_core_i_top_accum_dut_N20), .CLK(
+        i_chip_core_i_top_accum_dbgclk), .R(n157), .S(net1504), .Q(
+        i_chip_core_i_top_accum_acc_internal[4]), .QN(n269) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_dut_acc_reg_5_ ( 
+        .D(i_chip_core_i_top_accum_dut_N21), .CLK(
+        i_chip_core_i_top_accum_dbgclk), .R(n157), .S(net1504), .Q(
+        i_chip_core_i_top_accum_acc_internal[5]), .QN(n270) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_dut_acc_reg_6_ ( 
+        .D(i_chip_core_i_top_accum_dut_N22), .CLK(
+        i_chip_core_i_top_accum_dbgclk), .R(n157), .S(net1504), .Q(
+        i_chip_core_i_top_accum_acc_internal[6]), .QN(n271) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_dut_acc_reg_7_ ( 
+        .D(i_chip_core_i_top_accum_dut_N23), .CLK(
+        i_chip_core_i_top_accum_dbgclk), .R(n157), .S(net1504), .Q(
+        i_chip_core_i_top_accum_acc_internal[7]), .QN(n272) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_success_reg ( .D(
+        n158), .CLK(clk_PAD2CORE), .R(n157), .S(net1504), .Q(bidir_CORE2PAD[1]), .QN(n273) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_ir_shift_reg_reg_3_ ( 
+        .D(n167), .CLK(input_PAD2CORE[1]), .Q(
+        i_chip_core_i_top_accum_jtag_ir_shift_reg[3]), .QN(n279) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_ir_shift_reg_reg_2_ ( 
+        .D(n166), .CLK(input_PAD2CORE[1]), .QN(n265) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_ir_shift_reg_reg_1_ ( 
+        .D(n165), .CLK(input_PAD2CORE[1]), .Q(
+        i_chip_core_i_top_accum_jtag_ir_shift_reg[1]), .QN(n280) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_ir_shift_reg_reg_0_ ( 
+        .D(n164), .CLK(input_PAD2CORE[1]), .Q(
+        i_chip_core_i_top_accum_jtag_tdo_ir), .QN(n277) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_br_tdo_reg ( 
+        .D(n163), .CLK(input_PAD2CORE[1]), .Q(
+        i_chip_core_i_top_accum_jtag_tdo_br) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_31_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N34), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[31]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_30_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N32), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[30]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_29_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N31), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[29]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_28_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N30), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[28]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_27_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N29), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[27]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_26_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N28), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[26]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_25_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N27), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[25]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_24_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N26), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[24]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_23_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N25), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[23]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_22_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N24), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[22]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_21_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N23), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[21]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_20_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N22), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[20]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_19_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N21), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[19]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_18_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N20), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[18]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_17_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N19), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[17]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_16_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N18), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[16]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_15_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N17), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[15]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_14_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N16), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[14]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_13_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N15), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[13]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_12_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N14), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[12]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_11_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N13), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[11]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_10_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N12), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[10]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_9_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N11), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[9]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_8_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N10), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[8]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_7_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N9), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[7]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_6_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N8), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[6]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_5_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N7), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[5]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_4_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N6), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[4]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_3_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N5), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[3]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_2_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N4), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[2]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_1_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N3), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[1]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_didr_shift_reg_reg_0_ ( 
+        .D(i_chip_core_i_top_accum_jtag_didr_N2), .CLK(
+        i_chip_core_i_top_accum_jtag__0_net_), .Q(
+        i_chip_core_i_top_accum_jtag_tdo_id) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_logicrst_mid_reg ( 
+        .D(n174), .CLK(clk_PAD2CORE), .Q(
+        i_chip_core_i_top_accum_jtag_logicrst_mid) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_logicrst_q_reg ( 
+        .D(i_chip_core_i_top_accum_jtag_logicrst_mid), .CLK(clk_PAD2CORE), .Q(
+        i_chip_core_i_top_accum_dm_reset) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_dbgresume_mid_reg ( 
+        .D(n172), .CLK(clk_PAD2CORE), .Q(
+        i_chip_core_i_top_accum_jtag_dbgresume_mid) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_dbgresume_q_reg ( 
+        .D(i_chip_core_i_top_accum_jtag_dbgresume_mid), .CLK(clk_PAD2CORE), 
+        .Q(i_chip_core_i_top_accum_jtag_dbg_resume) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_dbgstep_mid_reg ( 
+        .D(i_chip_core_i_top_accum_jtag__1_net_), .CLK(clk_PAD2CORE), .Q(
+        i_chip_core_i_top_accum_jtag_dbgstep_mid) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_dbgstep_q_reg ( 
+        .D(i_chip_core_i_top_accum_jtag_dbgstep_mid), .CLK(clk_PAD2CORE), .Q(
+        i_chip_core_i_top_accum_jtag_dbg_step) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_dbghalt_mid_reg ( 
+        .D(n173), .CLK(clk_PAD2CORE), .Q(
+        i_chip_core_i_top_accum_jtag_dbghalt_mid) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_dbghalt_q_reg ( 
+        .D(i_chip_core_i_top_accum_jtag_dbghalt_mid), .CLK(clk_PAD2CORE), .Q(
+        i_chip_core_i_top_accum_jtag_dbg_halt) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_dbgrst_mid_reg ( 
+        .D(n179), .CLK(clk_PAD2CORE), .Q(
+        i_chip_core_i_top_accum_jtag_dbgrst_mid) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_jtag_dbgrst_q_reg ( 
+        .D(i_chip_core_i_top_accum_jtag_dbgrst_mid), .CLK(clk_PAD2CORE), .Q(
+        i_chip_core_i_top_accum_jtag_dbg_rst) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_op_bsr_genblk1_1__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_op_bsr_genblk1_1__bsr_cell_state_in), .CLK(
+        i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_op_bsr_shift_reg_1_) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_op_bsr_genblk1_0__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_op_bsr_genblk1_0__bsr_cell_state_in), .CLK(
+        i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_bsr_chain1) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_operand_bsr_genblk1_7__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_operand_bsr_genblk1_7__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_operand_bsr_shift_reg[7]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_operand_bsr_genblk1_6__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_operand_bsr_genblk1_6__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_operand_bsr_shift_reg[6]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_operand_bsr_genblk1_5__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_operand_bsr_genblk1_5__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_operand_bsr_shift_reg[5]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_operand_bsr_genblk1_4__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_operand_bsr_genblk1_4__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_operand_bsr_shift_reg[4]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_operand_bsr_genblk1_3__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_operand_bsr_genblk1_3__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_operand_bsr_shift_reg[3]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_operand_bsr_genblk1_2__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_operand_bsr_genblk1_2__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_operand_bsr_shift_reg[2]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_operand_bsr_genblk1_1__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_operand_bsr_genblk1_1__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_operand_bsr_shift_reg[1]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_operand_bsr_genblk1_0__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_operand_bsr_genblk1_0__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_bsr_chain2) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_acc_bsr_genblk1_7__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_acc_bsr_genblk1_7__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_acc_bsr_shift_reg[7]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_acc_bsr_genblk1_6__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_acc_bsr_genblk1_6__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_acc_bsr_shift_reg[6]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_acc_bsr_genblk1_5__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_acc_bsr_genblk1_5__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_acc_bsr_shift_reg[5]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_acc_bsr_genblk1_4__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_acc_bsr_genblk1_4__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_acc_bsr_shift_reg[4]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_acc_bsr_genblk1_3__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_acc_bsr_genblk1_3__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_acc_bsr_shift_reg[3]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_acc_bsr_genblk1_2__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_acc_bsr_genblk1_2__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_acc_bsr_shift_reg[2]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_acc_bsr_genblk1_1__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_acc_bsr_genblk1_1__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_acc_bsr_shift_reg[1]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_acc_bsr_genblk1_0__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_acc_bsr_genblk1_0__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_bsr_chain3) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_result_bsr_genblk1_7__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_result_bsr_genblk1_7__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_result_bsr_shift_reg[7]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_result_bsr_genblk1_6__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_result_bsr_genblk1_6__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_result_bsr_shift_reg[6]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_result_bsr_genblk1_5__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_result_bsr_genblk1_5__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_result_bsr_shift_reg[5]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_result_bsr_genblk1_4__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_result_bsr_genblk1_4__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_result_bsr_shift_reg[4]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_result_bsr_genblk1_3__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_result_bsr_genblk1_3__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_result_bsr_shift_reg[3]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_result_bsr_genblk1_2__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_result_bsr_genblk1_2__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_result_bsr_shift_reg[2]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_result_bsr_genblk1_1__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_result_bsr_genblk1_1__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_result_bsr_shift_reg[1]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_result_bsr_genblk1_0__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_result_bsr_genblk1_0__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_bsr_chain4) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_flags_bsr_genblk1_2__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_flags_bsr_genblk1_2__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_flags_bsr_shift_reg[2]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_flags_bsr_genblk1_1__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_flags_bsr_genblk1_1__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_flags_bsr_shift_reg[1]) );
+  gf180mcu_osu_sc_gp12t3v3__dff_1 i_chip_core_i_top_accum_flags_bsr_genblk1_0__bsr_cell_sequential_out_reg ( 
+        .D(i_chip_core_i_top_accum_flags_bsr_genblk1_0__bsr_cell_state_in), 
+        .CLK(i_chip_core_i_top_accum_bsr_clk), .Q(
+        i_chip_core_i_top_accum_bsr_tdo) );
+  gf180mcu_osu_sc_gp12t3v3__dffn_1 i_chip_core_i_top_accum_jtag_clk_gate_reg ( 
+        .D(n267), .CLK(clk_PAD2CORE), .QN(
+        i_chip_core_i_top_accum_jtag_clk_gate) );
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1 i_chip_core_i_top_accum_jtag_clk_en_reg ( 
+        .D(n285), .CLK(clk_PAD2CORE), .R(i_chip_core_i_top_accum_jtag_dbg_rst), 
+        .S(net1504), .Q(n267) );
+  gf180mcu_osu_sc_gp12t3v3__tiel U221 ( .Y(n175) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U222 ( .A(input_PAD2CORE[3]), .Y(n176) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U223 ( .A(n176), .Y(n177) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U224 ( .A(input_PAD2CORE[0]), .Y(n178) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U225 ( .A(n178), .Y(n179) );
+  gf180mcu_osu_sc_gp12t3v3__tieh U226 ( .Y(net1504) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U227 ( .A(
+        i_chip_core_i_top_accum_acc_internal[1]), .B(
+        i_chip_core_i_top_accum_acc_internal[2]), .Y(n194) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U228 ( .A(n194), .B(n268), .Y(n193) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U229 ( .A(
+        i_chip_core_i_top_accum_acc_internal[4]), .B(n193), .Y(n221) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U230 ( .A(n270), .B(n221), .Y(n222) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U231 ( .A(n271), .B(
+        i_chip_core_i_top_accum_acc_internal[6]), .Sel(n222), .Y(n225) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U232 ( .A(n225), .Y(
+        i_chip_core_i_top_accum_dut_N22) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U233 ( .A(
+        i_chip_core_i_top_accum_jtag_instructions[4]), .B(
+        i_chip_core_i_top_accum_jtag_instructions[3]), .Y(n196) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U234 ( .A(n283), .B(n196), .Y(n200) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U235 ( .A(
+        i_chip_core_i_top_accum_jtag_instructions[5]), .B(n200), .Y(n180) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U236 ( .A(
+        i_chip_core_i_top_accum_jtag_instructions[0]), .B(n180), .Y(n203) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U237 ( .A(n203), .Y(n182) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U238 ( .A(
+        i_chip_core_i_top_accum_jtag_instructions[1]), .B(
+        i_chip_core_i_top_accum_jtag_instructions[9]), .Y(n181) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U239 ( .A(n182), .B(n181), .Y(n188) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U240 ( .A(n188), .B(n284), .Y(n185) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U241 ( .A(
+        i_chip_core_i_top_accum_jtag_instructions[8]), .B(n266), .Y(n183) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U242 ( .A(n185), .B(n183), .Y(n173) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U243 ( .A(
+        i_chip_core_i_top_accum_acc_internal[4]), .B(n269), .Sel(n193), .Y(
+        i_chip_core_i_top_accum_dut_N20) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U244 ( .A(
+        i_chip_core_i_top_accum_jtag_instructions[6]), .B(n282), .Y(n184) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U245 ( .A(n185), .B(n184), .Y(n172) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U246 ( .A(n282), .B(n266), .Y(n190) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U247 ( .A(
+        i_chip_core_i_top_accum_jtag_instructions[7]), .B(n190), .Y(n201) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U248 ( .A(n203), .B(n201), .Y(n187) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U249 ( .A(
+        i_chip_core_i_top_accum_jtag_instructions[1]), .B(n281), .Y(n186) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U250 ( .A(n187), .B(n186), .Y(n174) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U251 ( .A(
+        i_chip_core_i_top_accum_jtag_fsm_State[2]), .B(n264), .Y(n241) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U252 ( .A(
+        i_chip_core_i_top_accum_jtag_select), .B(
+        i_chip_core_i_top_accum_jtag_fsm_State[0]), .Y(n237) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U253 ( .A(n241), .B(n237), .Y(n168) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U254 ( .A(
+        i_chip_core_i_top_accum_jtag_instructions[7]), .B(n188), .Y(n192) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U255 ( .A(n168), .Y(n189) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U256 ( .A(n190), .B(n189), .Y(n191) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U257 ( .A(n192), .B(n191), .Y(
+        i_chip_core_i_top_accum_jtag__1_net_) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U258 ( .A(i_chip_core_i_top_accum_bsr_shift), .B(i_chip_core_i_top_accum_acc_bsr_shift_reg[1]), .Y(
+        i_chip_core_i_top_accum_acc_bsr_genblk1_0__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U259 ( .A(i_chip_core_i_top_accum_bsr_shift), .B(i_chip_core_i_top_accum_result_bsr_shift_reg[1]), .Y(
+        i_chip_core_i_top_accum_result_bsr_genblk1_0__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__aoi21_1 U260 ( .A0(n194), .A1(n268), .B(n193), .Y(
+        i_chip_core_i_top_accum_dut_N19) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U261 ( .A(
+        i_chip_core_i_top_accum_jtag_clk_gate), .B(clk_PAD2CORE), .Y(
+        i_chip_core_i_top_accum_dbgclk) );
+  gf180mcu_osu_sc_gp12t3v3__aoi21_1 U262 ( .A0(
+        i_chip_core_i_top_accum_jtag_instructions[3]), .A1(
+        i_chip_core_i_top_accum_jtag_instructions[4]), .B(
+        i_chip_core_i_top_accum_jtag_instructions[1]), .Y(n195) );
+  gf180mcu_osu_sc_gp12t3v3__oai21_1 U263 ( .A0(n283), .A1(n196), .B(n195), .Y(
+        n197) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U264 ( .A(
+        i_chip_core_i_top_accum_jtag_instructions[0]), .B(n197), .Y(n198) );
+  gf180mcu_osu_sc_gp12t3v3__oai21_1 U265 ( .A0(
+        i_chip_core_i_top_accum_jtag_instructions[5]), .A1(n200), .B(n198), 
+        .Y(n199) );
+  gf180mcu_osu_sc_gp12t3v3__aoi21_1 U266 ( .A0(
+        i_chip_core_i_top_accum_jtag_instructions[5]), .A1(n200), .B(n199), 
+        .Y(n213) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U267 ( .A(
+        i_chip_core_i_top_accum_jtag_fsm_State[0]), .B(n264), .Y(n243) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U268 ( .A(n243), .Y(n236) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U269 ( .A(
+        i_chip_core_i_top_accum_jtag_select), .B(n236), .Y(n244) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U270 ( .A(n201), .B(n281), .Y(n218) );
+  gf180mcu_osu_sc_gp12t3v3__aoi21_1 U271 ( .A0(n244), .A1(input_PAD2CORE[1]), 
+        .B(n218), .Y(n202) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U272 ( .A(n213), .B(n202), .Y(
+        i_chip_core_i_top_accum_bsr_clk) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U273 ( .A(n203), .B(
+        i_chip_core_i_top_accum_jtag_instructions[1]), .Y(n214) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U274 ( .A(n244), .B(input_PAD2CORE[1]), 
+        .Y(n204) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U275 ( .A(n218), .B(n204), .Y(n205) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U276 ( .A(n214), .B(n205), .Y(
+        i_chip_core_i_top_accum_jtag__0_net_) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U277 ( .A(
+        i_chip_core_i_top_accum_jtag_fsm_State[2]), .B(n236), .Y(
+        i_chip_core_i_top_accum_jtag_fsm_N85) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U278 ( .A(n279), .B(n265), .Y(
+        i_chip_core_i_top_accum_jtag_ir_decoded[0]) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U279 ( .A(n279), .B(n265), .Y(n206) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U280 ( .A(
+        i_chip_core_i_top_accum_jtag_ir_shift_reg[1]), .B(n206), .Y(
+        i_chip_core_i_top_accum_jtag_ir_decoded[1]) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U281 ( .A(
+        i_chip_core_i_top_accum_jtag_ir_shift_reg[1]), .B(n277), .Y(n209) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U282 ( .A(n206), .B(n209), .Y(
+        i_chip_core_i_top_accum_jtag_ir_decoded[2]) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U283 ( .A(
+        i_chip_core_i_top_accum_jtag_tdo_ir), .B(
+        i_chip_core_i_top_accum_jtag_ir_shift_reg[1]), .Y(n210) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U284 ( .A(n206), .B(n210), .Y(
+        i_chip_core_i_top_accum_jtag_ir_decoded[3]) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U285 ( .A(
+        i_chip_core_i_top_accum_jtag_ir_shift_reg[3]), .B(n265), .Y(n208) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U286 ( .A(n208), .B(n280), .Y(n207) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U287 ( .A(
+        i_chip_core_i_top_accum_jtag_tdo_ir), .B(n207), .Y(
+        i_chip_core_i_top_accum_jtag_ir_decoded[4]) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U288 ( .A(n277), .B(n207), .Y(
+        i_chip_core_i_top_accum_jtag_ir_decoded[5]) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U289 ( .A(n208), .Y(n211) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U290 ( .A(n211), .B(n209), .Y(
+        i_chip_core_i_top_accum_jtag_ir_decoded[6]) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U291 ( .A(n211), .B(n210), .Y(
+        i_chip_core_i_top_accum_jtag_ir_decoded[7]) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U292 ( .A(
+        i_chip_core_i_top_accum_jtag_ir_shift_reg[3]), .B(n265), .Y(n212) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U293 ( .A(
+        i_chip_core_i_top_accum_jtag_tdo_ir), .B(n212), .Y(
+        i_chip_core_i_top_accum_jtag_ir_decoded[8]) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U294 ( .A(n277), .B(n212), .Y(
+        i_chip_core_i_top_accum_jtag_ir_decoded[9]) );
+  gf180mcu_osu_sc_gp12t3v3__aoi22_1 U295 ( .A0(n214), .A1(
+        i_chip_core_i_top_accum_jtag_tdo_id), .B0(n213), .B1(
+        i_chip_core_i_top_accum_bsr_tdo), .Y(n217) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U296 ( .A(n214), .B(n213), .Y(n215) );
+  gf180mcu_osu_sc_gp12t3v3__oai21_1 U297 ( .A0(n215), .A1(n218), .B(
+        i_chip_core_i_top_accum_jtag_tdo_br), .Y(n216) );
+  gf180mcu_osu_sc_gp12t3v3__oai21_1 U298 ( .A0(n218), .A1(n217), .B(n216), .Y(
+        n219) );
+  gf180mcu_osu_sc_gp12t3v3__oai21_1 U299 ( .A0(
+        i_chip_core_i_top_accum_jtag_select), .A1(n219), .B(
+        i_chip_core_i_top_accum_jtag_tdo_en), .Y(n220) );
+  gf180mcu_osu_sc_gp12t3v3__aoi21_1 U300 ( .A0(
+        i_chip_core_i_top_accum_jtag_select), .A1(n277), .B(n220), .Y(
+        bidir_CORE2PAD[0]) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U301 ( .A(input_PAD2CORE[2]), .Y(n249) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U302 ( .A(
+        i_chip_core_i_top_accum_jtag_captureDR), .B(n249), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N34) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U303 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[31]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N32) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U304 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[30]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N31) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U305 ( .A(
+        i_chip_core_i_top_accum_jtag_captureDR), .B(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[29]), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N30) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U306 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[28]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N29) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U307 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[27]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N28) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U308 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[26]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N27) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U309 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[25]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N26) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U310 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[24]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N25) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U311 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[23]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N24) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U312 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[22]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N23) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U313 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[21]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N22) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U314 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[20]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N21) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U315 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[19]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N20) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U316 ( .A(
+        i_chip_core_i_top_accum_jtag_captureDR), .B(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[18]), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N19) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U317 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[17]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N18) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U318 ( .A(
+        i_chip_core_i_top_accum_jtag_captureDR), .B(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[16]), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N17) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U319 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[15]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N16) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U320 ( .A(
+        i_chip_core_i_top_accum_jtag_captureDR), .B(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[14]), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N15) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U321 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[13]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N14) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U322 ( .A(
+        i_chip_core_i_top_accum_jtag_captureDR), .B(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[12]), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N13) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U323 ( .A(
+        i_chip_core_i_top_accum_jtag_captureDR), .B(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[11]), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N12) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U324 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[10]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N11) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U325 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[9]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N10) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U326 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[8]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N9) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U327 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[7]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N8) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U328 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[6]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N7) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U329 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[5]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N6) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U330 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[4]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N5) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U331 ( .A(
+        i_chip_core_i_top_accum_jtag_captureDR), .B(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[3]), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N4) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U332 ( .A(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[2]), .B(n278), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N3) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U333 ( .A(
+        i_chip_core_i_top_accum_jtag_captureDR), .B(
+        i_chip_core_i_top_accum_jtag_didr_shift_reg[1]), .Y(
+        i_chip_core_i_top_accum_jtag_didr_N2) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U334 ( .A(i_chip_core_i_top_accum_bsr_shift), .B(i_chip_core_i_top_accum_operand_bsr_shift_reg[1]), .Y(
+        i_chip_core_i_top_accum_operand_bsr_genblk1_0__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U335 ( .A(
+        i_chip_core_i_top_accum_operand_bsr_shift_reg[2]), .B(n275), .Y(
+        i_chip_core_i_top_accum_operand_bsr_genblk1_1__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U336 ( .A(
+        i_chip_core_i_top_accum_operand_bsr_shift_reg[3]), .B(n275), .Y(
+        i_chip_core_i_top_accum_operand_bsr_genblk1_2__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U337 ( .A(i_chip_core_i_top_accum_bsr_shift), .B(i_chip_core_i_top_accum_operand_bsr_shift_reg[4]), .Y(
+        i_chip_core_i_top_accum_operand_bsr_genblk1_3__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U338 ( .A(i_chip_core_i_top_accum_bsr_shift), .B(i_chip_core_i_top_accum_operand_bsr_shift_reg[5]), .Y(
+        i_chip_core_i_top_accum_operand_bsr_genblk1_4__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U339 ( .A(i_chip_core_i_top_accum_bsr_shift), .B(i_chip_core_i_top_accum_operand_bsr_shift_reg[6]), .Y(
+        i_chip_core_i_top_accum_operand_bsr_genblk1_5__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U340 ( .A(i_chip_core_i_top_accum_bsr_shift), .B(i_chip_core_i_top_accum_operand_bsr_shift_reg[7]), .Y(
+        i_chip_core_i_top_accum_operand_bsr_genblk1_6__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U341 ( .A(i_chip_core_i_top_accum_bsr_shift), .B(i_chip_core_i_top_accum_bsr_chain1), .Y(
+        i_chip_core_i_top_accum_operand_bsr_genblk1_7__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U342 ( .A(
+        i_chip_core_i_top_accum_acc_bsr_shift_reg[2]), .B(
+        i_chip_core_i_top_accum_acc_internal[1]), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_acc_bsr_genblk1_1__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U343 ( .A(
+        i_chip_core_i_top_accum_acc_bsr_shift_reg[3]), .B(
+        i_chip_core_i_top_accum_acc_internal[2]), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_acc_bsr_genblk1_2__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U344 ( .A(
+        i_chip_core_i_top_accum_acc_bsr_shift_reg[4]), .B(
+        i_chip_core_i_top_accum_acc_internal[3]), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_acc_bsr_genblk1_3__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U345 ( .A(
+        i_chip_core_i_top_accum_acc_bsr_shift_reg[5]), .B(
+        i_chip_core_i_top_accum_acc_internal[4]), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_acc_bsr_genblk1_4__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U346 ( .A(
+        i_chip_core_i_top_accum_acc_bsr_shift_reg[6]), .B(
+        i_chip_core_i_top_accum_acc_internal[5]), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_acc_bsr_genblk1_5__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U347 ( .A(
+        i_chip_core_i_top_accum_acc_bsr_shift_reg[7]), .B(
+        i_chip_core_i_top_accum_acc_internal[6]), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_acc_bsr_genblk1_6__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U348 ( .A(
+        i_chip_core_i_top_accum_bsr_chain2), .B(
+        i_chip_core_i_top_accum_acc_internal[7]), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_acc_bsr_genblk1_7__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U349 ( .A(
+        i_chip_core_i_top_accum_result_bsr_shift_reg[2]), .B(n263), .Sel(n275), 
+        .Y(i_chip_core_i_top_accum_result_bsr_genblk1_1__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U350 ( .A(n263), .B(
+        i_chip_core_i_top_accum_acc_internal[1]), .Sel(
+        i_chip_core_i_top_accum_acc_internal[2]), .Y(
+        i_chip_core_i_top_accum_dut_N18) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U351 ( .A(
+        i_chip_core_i_top_accum_result_bsr_shift_reg[3]), .B(
+        i_chip_core_i_top_accum_dut_N18), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_result_bsr_genblk1_2__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U352 ( .A(
+        i_chip_core_i_top_accum_result_bsr_shift_reg[4]), .B(
+        i_chip_core_i_top_accum_dut_N19), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_result_bsr_genblk1_3__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U353 ( .A(
+        i_chip_core_i_top_accum_result_bsr_shift_reg[5]), .B(
+        i_chip_core_i_top_accum_dut_N20), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_result_bsr_genblk1_4__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__aoi21_1 U354 ( .A0(n270), .A1(n221), .B(n222), .Y(
+        i_chip_core_i_top_accum_dut_N21) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U355 ( .A(
+        i_chip_core_i_top_accum_result_bsr_shift_reg[6]), .B(
+        i_chip_core_i_top_accum_dut_N21), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_result_bsr_genblk1_5__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U356 ( .A(
+        i_chip_core_i_top_accum_result_bsr_shift_reg[7]), .B(
+        i_chip_core_i_top_accum_dut_N22), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_result_bsr_genblk1_6__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U357 ( .A(
+        i_chip_core_i_top_accum_acc_internal[6]), .B(n222), .Y(n230) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U358 ( .A(n272), .B(
+        i_chip_core_i_top_accum_acc_internal[7]), .Sel(n230), .Y(
+        i_chip_core_i_top_accum_dut_N23) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U359 ( .A(
+        i_chip_core_i_top_accum_bsr_chain3), .B(
+        i_chip_core_i_top_accum_dut_N23), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_result_bsr_genblk1_7__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U360 ( .A(i_chip_core_i_top_accum_bsr_shift), 
+        .B(i_chip_core_i_top_accum_acc_internal[2]), .Y(n224) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U361 ( .A(
+        i_chip_core_i_top_accum_acc_internal[3]), .B(
+        i_chip_core_i_top_accum_acc_internal[1]), .Y(n259) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U362 ( .A(i_chip_core_i_top_accum_dut_N20), 
+        .B(n259), .Y(n223) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U363 ( .A(n224), .B(n223), .Y(n226) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U364 ( .A(n226), .B(n225), .Y(n228) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U365 ( .A(
+        i_chip_core_i_top_accum_bsr_shift), .B(
+        i_chip_core_i_top_accum_flags_bsr_shift_reg[1]), .Y(n227) );
+  gf180mcu_osu_sc_gp12t3v3__oai31_1 U366 ( .A0(i_chip_core_i_top_accum_dut_N21), .A1(i_chip_core_i_top_accum_dut_N23), .A2(n228), .B(n227), .Y(
+        i_chip_core_i_top_accum_flags_bsr_genblk1_0__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U367 ( .A(n272), .B(n230), .Y(n229) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U368 ( .A(
+        i_chip_core_i_top_accum_flags_bsr_shift_reg[2]), .B(n229), .Sel(n275), 
+        .Y(i_chip_core_i_top_accum_flags_bsr_genblk1_1__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U369 ( .A(
+        i_chip_core_i_top_accum_acc_internal[7]), .B(n230), .Y(n231) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U370 ( .A(
+        i_chip_core_i_top_accum_bsr_chain4), .B(n231), .Sel(n275), .Y(
+        i_chip_core_i_top_accum_flags_bsr_genblk1_2__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U371 ( .A(i_chip_core_i_top_accum_bsr_shift), .B(i_chip_core_i_top_accum_op_bsr_shift_reg_1_), .Y(
+        i_chip_core_i_top_accum_op_bsr_genblk1_0__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U372 ( .A(
+        i_chip_core_i_top_accum_jtag_fsm_State[1]), .B(
+        i_chip_core_i_top_accum_jtag_fsm_State[2]), .Y(n234) );
+  gf180mcu_osu_sc_gp12t3v3__aoi21_1 U373 ( .A0(
+        i_chip_core_i_top_accum_jtag_fsm_State[1]), .A1(n237), .B(n276), .Y(
+        n233) );
+  gf180mcu_osu_sc_gp12t3v3__and2_1 U374 ( .A(n276), .B(
+        i_chip_core_i_top_accum_jtag_fsm_State[0]), .Y(n232) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U375 ( .A(n233), .B(n232), .Sel(n176), .Y(
+        n238) );
+  gf180mcu_osu_sc_gp12t3v3__aoi21_1 U376 ( .A0(n234), .A1(n177), .B(n238), .Y(
+        n235) );
+  gf180mcu_osu_sc_gp12t3v3__oai21_1 U377 ( .A0(n236), .A1(n176), .B(n235), .Y(
+        i_chip_core_i_top_accum_jtag_fsm_N80) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U378 ( .A(n237), .B(n276), .Sel(n264), .Y(
+        n239) );
+  gf180mcu_osu_sc_gp12t3v3__aoi21_1 U379 ( .A0(n176), .A1(n239), .B(n238), .Y(
+        n240) );
+  gf180mcu_osu_sc_gp12t3v3__oai31_1 U380 ( .A0(
+        i_chip_core_i_top_accum_jtag_select), .A1(
+        i_chip_core_i_top_accum_jtag_fsm_State[0]), .A2(n241), .B(n240), .Y(
+        i_chip_core_i_top_accum_jtag_fsm_N81) );
+  gf180mcu_osu_sc_gp12t3v3__oai22_1 U381 ( .A0(
+        i_chip_core_i_top_accum_jtag_fsm_State[1]), .A1(n176), .B0(n243), .B1(
+        n276), .Y(i_chip_core_i_top_accum_jtag_fsm_N82) );
+  gf180mcu_osu_sc_gp12t3v3__oai21_1 U382 ( .A0(
+        i_chip_core_i_top_accum_jtag_select), .A1(
+        i_chip_core_i_top_accum_jtag_fsm_State[0]), .B(n177), .Y(n242) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U383 ( .A(n242), .B(
+        i_chip_core_i_top_accum_jtag_select), .Sel(n241), .Y(
+        i_chip_core_i_top_accum_jtag_fsm_N83) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U384 ( .A(
+        i_chip_core_i_top_accum_jtag_select), .B(n243), .Y(n245) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U385 ( .A(n276), .B(n245), .Y(n171) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U386 ( .A(n244), .Y(n250) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U387 ( .A(n276), .B(n250), .Y(n170) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U388 ( .A(
+        i_chip_core_i_top_accum_jtag_fsm_State[2]), .B(n250), .Y(n169) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U389 ( .A(n245), .Y(n248) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U390 ( .A(
+        i_chip_core_i_top_accum_jtag_captureIR), .B(n245), .Y(n246) );
+  gf180mcu_osu_sc_gp12t3v3__oai22_1 U391 ( .A0(n248), .A1(n279), .B0(n249), 
+        .B1(n246), .Y(n167) );
+  gf180mcu_osu_sc_gp12t3v3__oai22_1 U392 ( .A0(n248), .A1(n265), .B0(n279), 
+        .B1(n246), .Y(n166) );
+  gf180mcu_osu_sc_gp12t3v3__oai22_1 U393 ( .A0(n248), .A1(n280), .B0(n265), 
+        .B1(n246), .Y(n165) );
+  gf180mcu_osu_sc_gp12t3v3__oai21_1 U394 ( .A0(
+        i_chip_core_i_top_accum_jtag_captureIR), .A1(
+        i_chip_core_i_top_accum_jtag_ir_shift_reg[1]), .B(n248), .Y(n247) );
+  gf180mcu_osu_sc_gp12t3v3__oai21_1 U395 ( .A0(n248), .A1(n277), .B(n247), .Y(
+        n164) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U396 ( .A(n275), .B(n249), .Y(
+        i_chip_core_i_top_accum_op_bsr_genblk1_1__bsr_cell_state_in) );
+  gf180mcu_osu_sc_gp12t3v3__mux2_1 U397 ( .A(
+        i_chip_core_i_top_accum_op_bsr_genblk1_1__bsr_cell_state_in), .B(
+        i_chip_core_i_top_accum_jtag_tdo_br), .Sel(n250), .Y(n163) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U398 ( .A(
+        i_chip_core_i_top_accum_jtag_debug_state[0]), .B(
+        i_chip_core_i_top_accum_jtag_dbg_step), .Y(n251) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U399 ( .A(
+        i_chip_core_i_top_accum_jtag_step_prev), .B(n251), .Y(n253) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U400 ( .A(n253), .Y(n252) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U401 ( .A(
+        i_chip_core_i_top_accum_jtag_debug_state[1]), .B(n252), .Y(n162) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U402 ( .A(
+        i_chip_core_i_top_accum_jtag_debug_state[1]), .B(n253), .Y(n254) );
+  gf180mcu_osu_sc_gp12t3v3__oai21_1 U403 ( .A0(
+        i_chip_core_i_top_accum_jtag_dbg_halt), .A1(
+        i_chip_core_i_top_accum_jtag_debug_state[1]), .B(n274), .Y(n256) );
+  gf180mcu_osu_sc_gp12t3v3__oai31_1 U404 ( .A0(
+        i_chip_core_i_top_accum_jtag_dbg_resume), .A1(n254), .A2(n274), .B(
+        n256), .Y(n161) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U405 ( .A(
+        i_chip_core_i_top_accum_jtag_debug_state[0]), .B(
+        i_chip_core_i_top_accum_jtag_dbg_resume), .Y(n255) );
+  gf180mcu_osu_sc_gp12t3v3__oai21_1 U406 ( .A0(
+        i_chip_core_i_top_accum_jtag_debug_state[1]), .A1(n255), .B(n267), .Y(
+        n257) );
+  gf180mcu_osu_sc_gp12t3v3__oai21_1 U407 ( .A0(n162), .A1(n257), .B(n256), .Y(
+        n285) );
+  gf180mcu_osu_sc_gp12t3v3__or2_1 U408 ( .A(
+        i_chip_core_i_top_accum_acc_internal[4]), .B(
+        i_chip_core_i_top_accum_acc_internal[2]), .Y(n258) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U409 ( .A(n259), .B(n258), .Y(n260) );
+  gf180mcu_osu_sc_gp12t3v3__nand2_1 U410 ( .A(
+        i_chip_core_i_top_accum_acc_internal[5]), .B(n260), .Y(n261) );
+  gf180mcu_osu_sc_gp12t3v3__oai31_1 U411 ( .A0(
+        i_chip_core_i_top_accum_acc_internal[7]), .A1(
+        i_chip_core_i_top_accum_acc_internal[6]), .A2(n261), .B(n273), .Y(n158) );
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1 U412 ( .A(rst_n_PAD2CORE), .Y(n262) );
+  gf180mcu_osu_sc_gp12t3v3__nor2_1 U413 ( .A(i_chip_core_i_top_accum_dm_reset), 
+        .B(n262), .Y(n157) );
+endmodule
+

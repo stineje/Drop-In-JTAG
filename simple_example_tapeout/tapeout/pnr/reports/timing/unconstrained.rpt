@@ -1,0 +1,23 @@
+Startpoint: U253/Y (clock source 'update_ir')
+Endpoint: clkload10/Y (internal pin)
+Path Group: unconstrained
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+     1    0.01    0.11    0.00  502.35 v U253/Y (gf180mcu_osu_sc_gp12t3v3__nor2_1)
+                                         n168 (net)
+                  0.11    0.00  502.35 v clkbuf_0_n168/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_2)
+     2    0.02    0.07    0.15  502.50 v clkbuf_0_n168/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_2)
+                                         clknet_0_n168 (net)
+                  0.07    0.00  502.50 v clkbuf_1_0__f_n168/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_2)
+     6    0.07    0.19    0.24  502.74 v clkbuf_1_0__f_n168/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_2)
+                                         clknet_1_0__leaf_n168 (net)
+                  0.19    0.00  502.74 v clkload10/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+     0    0.00    0.04    0.06  502.79 ^ clkload10/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+                                         (unconnected)
+                                502.79   data arrival time
+-----------------------------------------------------------------------------
+(Path is unconstrained)
+
+

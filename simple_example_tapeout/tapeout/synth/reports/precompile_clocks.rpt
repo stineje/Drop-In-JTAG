@@ -1,0 +1,27 @@
+Information: Checking out the license 'DesignWare'. (SEC-104)
+Module: DW01_add_width9, Ports: 29, Input: 19, Output: 10, Inout: 0
+Module: DW01_add_width9, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_sub_width9, Ports: 29, Input: 19, Output: 10, Inout: 0
+Module: DW01_sub_width9, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Updating graph... (UID-83)
+ 
+****************************************
+Report : clocks
+Design : chip_top
+Version: W-2024.09-SP4-1
+Date   : Wed Dec 16 11:30:05 2026
+****************************************
+
+Attributes:
+    d - dont_touch_network
+    f - fix_hold
+    p - propagated_clock
+    G - generated_clock
+    g - lib_generated_clock
+
+Clock          Period   Waveform            Attrs     Sources
+--------------------------------------------------------------------------------
+sysclk          40.00   {0 20}                        {clk_PAD}
+tck           1000.00   {0 500}                       {input_PAD[1]}
+--------------------------------------------------------------------------------
+1

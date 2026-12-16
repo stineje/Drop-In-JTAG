@@ -1,0 +1,19 @@
+Clock sysclk
+ 1.8467 source latency i_chip_core_i_top_accum_dut_acc_reg_3_/CLK ^
+-1.6183 target latency i_chip_core_i_top_accum_success_reg/CLK ^
+ 0.2000 clock uncertainty
+-0.0109 CRPR
+--------------
+ 0.4175 setup skew
+
+Clock tck
+ 1.2440 source latency i_chip_core_i_top_accum_jtag_fsm_captureIR_reg/CLK ^
+-0.9976 target latency i_chip_core_i_top_accum_jtag_ir_shift_reg_reg_0_/CLK ^
+ 1.0000 clock uncertainty
+-0.0099 CRPR
+--------------
+ 1.2365 setup skew
+
+Clock update_ir
+No launch/capture paths found.
+

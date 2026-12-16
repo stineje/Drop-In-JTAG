@@ -1,0 +1,9 @@
+Timing scenarios:
+  typical:
+    libcorner: typical
+    pexcorner: typ
+    mode: 
+    checks: setup hold power
+
+SDC files loaded:
+  (**sc_default_mode**) inputs/chip_top.sdc

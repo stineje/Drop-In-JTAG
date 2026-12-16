@@ -1,0 +1,2 @@
+04b135b update check
+SLOT=0p5x1
