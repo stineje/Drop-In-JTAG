@@ -1,0 +1,11 @@
+/build/
+/work/
+/qreg_lib/
+/simple_example/work/
+transcript
+*.wlf
+*.vcd
+*.log
+*.fst
+*.db
+.DS_Store

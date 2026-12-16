@@ -1,0 +1,10 @@
++incdir+JTAG-HDL
+JTAG-HDL/bsr_cell.sv
+JTAG-HDL/bsr.sv
+JTAG-HDL/synchronizer.sv
+JTAG-HDL/tap_controller.sv
+JTAG-HDL/instruction_register.sv
+JTAG-HDL/bypass_register.sv
+JTAG-HDL/device_identification_register.sv
+JTAG-HDL/jtag_test_logic.sv
+simple_example/top_accum.sv
