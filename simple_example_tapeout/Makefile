@@ -26,3 +26,9 @@ verilator: verilator-build
 seeds: verilator-build
 	@set -e; for i in $$(seq 1 100); do ./build/vobj/Vtb_verilator +verilator+rand+reset+2 +verilator+seed+$$i > build/seed-$$i.log 2>&1 || { cat build/seed-$$i.log; exit 1; }; done
 	@echo "100 seeds passed"
+
+.PHONY: docs
+docs:
+	mkdir -p build/docs
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=build/docs docs/verification.tex
+	cp build/docs/verification.pdf docs/verification.pdf

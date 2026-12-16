@@ -59,3 +59,10 @@ local RTL. The parent repository's shared JTAG files are unchanged.
 Verilator 5.054 reports a width warning for the instruction decoder's
 default X value. Four-state simulation, reset and clock crossing analysis
 and physical signoff remain outstanding.
+
+## Verification guide
+
+[Read the illustrated guide](docs/verification.pdf) or edit the
+[LaTeX source](docs/verification.tex). Run `make docs` here with a full
+TeX Live installation to regenerate the PDF. The guide covers the pinout,
+scan format, regression checks, reproduction commands and synthesis results.
